@@ -1,0 +1,3 @@
+perf stat counts entire process (setup, workers, cleanup); separate from timed CSVs. Do not treat as exact kernel-only counts. Unsupported/permission-denied events are not zero.
+global_mixed_1_1: exit 1
+Stopped: platform/permission failure. See raw error.

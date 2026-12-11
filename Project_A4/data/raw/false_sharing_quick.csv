@@ -1,0 +1,5 @@
+layout,threads,seed,bytes_per_counter,iterations_per_thread,seconds,updates_per_sec
+padded,1,1,64,10000,4.4856e-05,2.22936e+08
+packed,2,1,8,10000,0.000193355,1.03437e+08
+padded,2,1,64,10000,5.1964e-05,3.84882e+08
+packed,1,1,8,10000,4.4802e-05,2.23204e+08

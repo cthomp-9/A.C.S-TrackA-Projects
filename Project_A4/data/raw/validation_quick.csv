@@ -1,0 +1,17 @@
+strategy,threads,seed,operations_per_thread_per_random_phase,status
+global,1,1,2000,PASS
+striped,1,1,2000,PASS
+global,2,1,2000,PASS
+striped,2,1,2000,PASS
+global,4,1,2000,PASS
+striped,4,1,2000,PASS
+global,8,1,2000,PASS
+striped,8,1,2000,PASS
+global,1,2,2000,PASS
+striped,1,2,2000,PASS
+global,2,2,2000,PASS
+striped,2,2,2000,PASS
+global,4,2,2000,PASS
+striped,4,2,2000,PASS
+global,8,2,2000,PASS
+striped,8,2,2000,PASS

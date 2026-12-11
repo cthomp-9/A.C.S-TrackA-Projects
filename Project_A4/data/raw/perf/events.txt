@@ -1,0 +1,3961 @@
+  msr/pperf/                                         [Kernel PMU event]
+  msr/smi/                                           [Kernel PMU event]
+  msr/tsc/                                           [Kernel PMU event]
+
+software:
+  alignment-faults
+       [Number of kernel handled memory alignment faults. Unit: software]
+  bpf-output
+       [An event used by BPF programs to write to the perf ring buffer. Unit:
+        software]
+  cgroup-switches
+       [Number of context switches to a task in a different cgroup. Unit:
+        software]
+  context-switches
+       [Number of context switches [This event is an alias of cs]. Unit:
+        software]
+  cpu-clock
+       [Per-CPU high-resolution timer based event. Unit: software]
+  cpu-migrations
+       [Number of times a process has migrated to a new CPU [This event is an
+        alias of migrations]. Unit: software]
+  cs
+       [Number of context switches [This event is an alias of
+        context-switches]. Unit: software]
+  dummy
+       [A placeholder event that doesn't count anything. Unit: software]
+  emulation-faults
+       [Number of kernel handled unimplemented instruction faults handled
+        through emulation. Unit: software]
+  faults
+       [Number of page faults [This event is an alias of page-faults]. Unit:
+        software]
+  major-faults
+       [Number of major page faults. Major faults require I/O to handle. Unit:
+        software]
+  migrations
+       [Number of times a process has migrated to a new CPU [This event is an
+        alias of cpu-migrations]. Unit: software]
+  minor-faults
+       [Number of minor page faults. Minor faults don't require I/O to handle.
+        Unit: software]
+  page-faults
+       [Number of page faults [This event is an alias of faults]. Unit:
+        software]
+  task-clock
+       [Per-task high-resolution timer based event. Unit: software]
+
+tool:
+  core_wide
+       [1 if not SMT,if SMT are events being gathered on all SMT threads 1
+        otherwise 0. Unit: tool]
+  duration_time
+       [Wall clock interval time in nanoseconds. Unit: tool]
+  has_pmem
+       [1 if persistent memory installed otherwise 0. Unit: tool]
+  num_cores
+       [Number of cores. A core consists of 1 or more thread,with each thread
+        being associated with a logical Linux CPU. Unit: tool]
+  num_cpus
+       [Number of logical Linux CPUs. There may be multiple such CPUs on a
+        core. Unit: tool]
+  num_cpus_online
+       [Number of online logical Linux CPUs. There may be multiple such CPUs
+        on a core. Unit: tool]
+  num_dies
+       [Number of dies. Each die has 1 or more cores. Unit: tool]
+  num_packages
+       [Number of packages. Each package has 1 or more die. Unit: tool]
+  smt_on
+       [1 if simultaneous multithreading (aka hyperthreading) is enable
+        otherwise 0. Unit: tool]
+  system_time
+       [System/kernel time in nanoseconds. Unit: tool]
+  system_tsc_freq
+       [The amount a Time Stamp Counter (TSC) increases per second. Unit: tool]
+  target_cpu
+       [1 if CPUs being analyzed,0 if threads/processes. Unit: tool]
+  user_time
+       [User (non-kernel) time in nanoseconds. Unit: tool]
+  rNNN                                               [Raw event descriptor]
+  cpu/config=0..0xffffffffffffffff,config1=0..0xffffffffffffffff,config2=0..0xffffffffffffffff,.../modifier[Raw event descriptor]
+       [(see 'man perf-list' or 'man perf-record' on how to encode it)]
+  breakpoint//modifier                               [Raw event descriptor]
+  kprobe/retprobe/modifier                           [Raw event descriptor]
+  msr/event=0..0xffffffffffffffff/modifier           [Raw event descriptor]
+  power/event=0..255/modifier                        [Raw event descriptor]
+  software//modifier                                 [Raw event descriptor]
+  tool//modifier                                     [Raw event descriptor]
+  tracepoint//modifier                               [Raw event descriptor]
+  uprobe/ref_ctr_offset=0..0xffffffff,retprobe/modifier[Raw event descriptor]
+  mem:<addr>[/len][:access]                          [Hardware breakpoint]
+
+Metric Groups:
+
+Backend: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_core_bound
+       [This metric represents fraction of slots where Core non-memory issues
+        were of a bottleneck]
+  tma_info_core_ilp
+       [Instruction-Level-Parallelism (average number of uops executed when
+        there is execution) per thread (logical-processor)]
+  tma_info_memory_l2mpki
+       [L2 cache true misses per kilo instruction for retired demand loads]
+  tma_memory_bound
+       [This metric represents fraction of slots the Memory subsystem within
+        the Backend was a bottleneck]
+
+Bad:
+  tma_bottleneck_irregular_overhead
+       [Total pipeline cost of irregular execution (e.g]
+  tma_bottleneck_mispredictions
+       [Total pipeline cost of Branch Misprediction related bottlenecks]
+  tma_info_bad_spec_branch_misprediction_cost
+       [Branch Misprediction Cost: Cycles representing fraction of TMA slots
+        wasted per non-speculative branch misprediction (retired JEClear)]
+  tma_info_bad_spec_ipmisp_cond_ntaken
+       [Instructions per retired Mispredicts for conditional non-taken
+        branches (lower number means higher occurrence rate)]
+  tma_info_bad_spec_ipmisp_cond_taken
+       [Instructions per retired Mispredicts for conditional taken branches
+        (lower number means higher occurrence rate)]
+  tma_info_bad_spec_ipmisp_indirect
+       [Instructions per retired Mispredicts for indirect CALL or JMP branches
+        (lower number means higher occurrence rate)]
+  tma_info_bad_spec_ipmisp_ret
+       [Instructions per retired Mispredicts for return branches (lower number
+        means higher occurrence rate)]
+  tma_info_bad_spec_ipmispredict
+       [Number of Instructions per non-speculative Branch Misprediction
+        (JEClear) (lower number means higher occurrence rate)]
+  tma_info_branches_callret
+       [Fraction of branches that are CALL or RET]
+  tma_info_branches_cond_nt
+       [Fraction of branches that are non-taken conditionals]
+  tma_info_branches_cond_tk
+       [Fraction of branches that are taken conditionals]
+  tma_info_branches_jump
+       [Fraction of branches that are unconditional (direct or indirect) jumps]
+  tma_info_branches_other_branches
+       [Fraction of branches of other types (not individually covered by other
+        metrics in Info.Branches group)]
+
+BadSpec: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_mispredictions
+       [Total pipeline cost of Branch Misprediction related bottlenecks]
+  tma_branch_mispredicts
+       [This metric represents fraction of slots the CPU has wasted due to
+        Branch Misprediction]
+  tma_clears_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Machine Clears]
+  tma_info_bad_spec_ipmispredict
+       [Number of Instructions per non-speculative Branch Misprediction
+        (JEClear) (lower number means higher occurrence rate)]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+  tma_mispredicts_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Branch Misprediction at execution stage]
+
+BigFootprint: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_big_code
+       [Total pipeline cost of instruction fetch related bottlenecks by large
+        code footprint programs (i-side cache; TLB and BTB misses)]
+  tma_icache_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        instruction cache misses]
+  tma_itlb_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Instruction TLB (ITLB) misses]
+  tma_unknown_branches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        new branch address clears]
+
+BrMispredicts: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_mispredictions
+       [Total pipeline cost of Branch Misprediction related bottlenecks]
+  tma_branch_mispredicts
+       [This metric represents fraction of slots the CPU has wasted due to
+        Branch Misprediction]
+  tma_info_bad_spec_branch_misprediction_cost
+       [Branch Misprediction Cost: Cycles representing fraction of TMA slots
+        wasted per non-speculative branch misprediction (retired JEClear)]
+  tma_info_bad_spec_ipmisp_cond_ntaken
+       [Instructions per retired Mispredicts for conditional non-taken
+        branches (lower number means higher occurrence rate)]
+  tma_info_bad_spec_ipmisp_cond_taken
+       [Instructions per retired Mispredicts for conditional taken branches
+        (lower number means higher occurrence rate)]
+  tma_info_bad_spec_ipmisp_indirect
+       [Instructions per retired Mispredicts for indirect CALL or JMP branches
+        (lower number means higher occurrence rate)]
+  tma_info_bad_spec_ipmisp_ret
+       [Instructions per retired Mispredicts for return branches (lower number
+        means higher occurrence rate)]
+  tma_info_bad_spec_ipmispredict
+       [Number of Instructions per non-speculative Branch Misprediction
+        (JEClear) (lower number means higher occurrence rate)]
+  tma_info_bad_spec_spec_clears_ratio
+       [Speculative to Retired ratio of all clears (covering Mispredicts and
+        nukes)]
+  tma_mispredicts_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Branch Misprediction at execution stage]
+  tma_other_mispredicts
+       [This metric estimates fraction of slots the CPU was stalled due to
+        other cases of misprediction (non-retired x86 branches or other types)]
+
+Branches: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_fused_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        fused instructions -- where one uop can represent multiple contiguous
+        instructions]
+  tma_info_branches_callret
+       [Fraction of branches that are CALL or RET]
+  tma_info_branches_cond_nt
+       [Fraction of branches that are non-taken conditionals]
+  tma_info_branches_cond_tk
+       [Fraction of branches that are taken conditionals]
+  tma_info_branches_jump
+       [Fraction of branches that are unconditional (direct or indirect) jumps]
+  tma_info_branches_other_branches
+       [Fraction of branches of other types (not individually covered by other
+        metrics in Info.Branches group)]
+  tma_info_frontend_tbpc
+       [Taken Branches retired Per Cycle]
+  tma_info_inst_mix_bptkbranch
+       [Branch instructions per taken branch]
+  tma_info_inst_mix_ipbranch
+       [Instructions per Branch (lower number means higher occurrence rate)]
+  tma_info_inst_mix_ipcall
+       [Instructions per (near) call (lower number means higher occurrence
+        rate)]
+  tma_info_inst_mix_iptb
+       [Instructions per taken branch]
+  tma_info_system_ipfarbranch
+       [Instructions per Far Branch ( Far Branches apply upon transition from
+        application to operating system,handling interrupts,exceptions) [lower
+        number means higher occurrence rate]]
+  tma_info_thread_uptb
+       [Uops per taken branch]
+  tma_non_fused_branches
+       [This metric represents fraction of slots where the CPU was retiring
+        branch instructions that were not fused]
+
+BvBC: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_big_code
+       [Total pipeline cost of instruction fetch related bottlenecks by large
+        code footprint programs (i-side cache; TLB and BTB misses)]
+  tma_icache_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        instruction cache misses]
+  tma_itlb_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Instruction TLB (ITLB) misses]
+  tma_unknown_branches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        new branch address clears]
+
+BvBO: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_branching_overhead
+       [Total pipeline cost of instructions used for program control-flow - a
+        subset of the Retiring category in TMA]
+  tma_fused_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        fused instructions -- where one uop can represent multiple contiguous
+        instructions]
+  tma_non_fused_branches
+       [This metric represents fraction of slots where the CPU was retiring
+        branch instructions that were not fused]
+  tma_nop_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        NOP (no op) instructions]
+
+BvCB: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_compute_bound_est
+       [Total pipeline cost when the execution is compute-bound - an
+        estimation]
+  tma_divider
+       [This metric represents fraction of cycles where the Divider unit was
+        active]
+  tma_ports_utilized_3m
+       [This metric represents fraction of cycles CPU executed total of 3 or
+        more uops per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+
+BvFB: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_instruction_fetch_bw
+       [Total pipeline cost of instruction fetch bandwidth related bottlenecks
+        (when the front-end could not sustain operations delivery to the
+        back-end)]
+  tma_frontend_bound
+       [This category represents fraction of slots where the processor's
+        Frontend undersupplies its Backend]
+
+BvIO: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_assists
+       [This metric estimates fraction of slots the CPU retired uops delivered
+        by the Microcode_Sequencer as a result of Assists]
+  tma_bottleneck_irregular_overhead
+       [Total pipeline cost of irregular execution (e.g]
+  tma_frontend_bound
+       [This category represents fraction of slots where the processor's
+        Frontend undersupplies its Backend]
+  tma_other_mispredicts
+       [This metric estimates fraction of slots the CPU was stalled due to
+        other cases of misprediction (non-retired x86 branches or other types)]
+  tma_other_nukes
+       [This metric represents fraction of slots the CPU has wasted due to
+        Nukes (Machine Clears) not related to memory ordering]
+  tma_serializing_operation
+       [This metric represents fraction of cycles the CPU issue-pipeline was
+        stalled due to serializing operations]
+
+BvMB: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_data_cache_memory_bandwidth
+       [Total pipeline cost of external Memory- or Cache-Bandwidth related
+        bottlenecks]
+  tma_fb_full
+       [This metric does a *rough estimation* of how often L1D Fill Buffer
+        unavailability limited additional L1D miss memory access requests to
+        proceed]
+  tma_mem_bandwidth
+       [This metric estimates fraction of cycles where the core's performance
+        was likely hurt due to approaching bandwidth limits of external memory
+        - DRAM ([SPR-HBM] and/or HBM)]
+  tma_sq_full
+       [This metric measures fraction of cycles where the Super Queue (SQ) was
+        full taking into account all request-types and both hardware SMT
+        threads (Logical Processors)]
+
+BvML: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_data_cache_memory_latency
+       [Total pipeline cost of external Memory- or Cache-Latency related
+        bottlenecks]
+  tma_l1_latency_dependency
+       [This metric ([SKL+] roughly; [LNL]) estimates fraction of cycles with
+        demand load accesses that hit the L1D cache]
+  tma_l2_bound
+       [This metric estimates how often the CPU was stalled due to L2 cache
+        accesses by loads]
+  tma_l3_hit_latency
+       [This metric estimates fraction of cycles with demand load accesses
+        that hit the L3 cache under unloaded scenarios (possibly L3 latency
+        limited)]
+  tma_mem_latency
+       [This metric estimates fraction of cycles where the performance was
+        likely hurt due to latency from external memory - DRAM ([SPR-HBM]
+        and/or HBM)]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+
+BvMP: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_mispredictions
+       [Total pipeline cost of Branch Misprediction related bottlenecks]
+  tma_branch_mispredicts
+       [This metric represents fraction of slots the CPU has wasted due to
+        Branch Misprediction]
+  tma_mispredicts_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Branch Misprediction at execution stage]
+
+BvMS: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_memory_synchronization
+       [Total pipeline cost of Memory Synchronization related bottlenecks
+        (data transfers and coherency updates across processors)]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_data_sharing
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to data-sharing accesses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+
+BvMT: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_memory_data_tlbs
+       [Total pipeline cost of Memory Address Translation related bottlenecks
+        (data-side TLBs)]
+  tma_dtlb_load
+       [This metric roughly estimates the fraction of cycles where the Data
+        TLB (DTLB) was missed by load accesses]
+  tma_dtlb_store
+       [This metric roughly estimates the fraction of cycles spent handling
+        first-level data TLB store misses]
+
+BvOB: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_backend_bound
+       [This category represents fraction of slots where no uops are being
+        delivered due to a lack of required resources for accepting new uops
+        in the Backend]
+  tma_bottleneck_other_bottlenecks
+       [Total pipeline cost of remaining bottlenecks in the back-end]
+
+BvUW: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_useful_work
+       [Total pipeline cost of "useful operations" - the portion of Retiring
+        category not covered by Branching_Overhead nor Irregular_Overhead]
+  tma_retiring
+       [This category represents fraction of slots utilized by useful work
+        i.e. issued uops that eventually get retired]
+
+C0Wait: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_c01_wait
+       [This metric represents fraction of cycles the CPU was stalled due
+        staying in C0.1 power-performance optimized state (Faster wakeup time;
+        Smaller power savings)]
+  tma_c02_wait
+       [This metric represents fraction of cycles the CPU was stalled due
+        staying in C0.2 power-performance optimized state (Slower wakeup time;
+        Larger power savings)]
+  tma_info_system_c0_wait
+       [Fraction of cycles the processor is waiting yet unhalted; covering
+        legacy PAUSE instruction,as well as C0.1 / C0.2 power-performance
+        optimized states]
+
+CacheHits: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_memory_fb_hpki
+       [Fill Buffer (FB) hits per kilo instructions for retired demand loads
+        (L1D misses that merge into ongoing miss-handling entries)]
+  tma_info_memory_l1mpki
+       [L1 cache true misses per kilo instruction for retired demand loads]
+  tma_info_memory_l1mpki_load
+       [L1 cache true misses per kilo instruction for all demand loads
+        (including speculative)]
+  tma_info_memory_l2hpki_all
+       [L2 cache hits per kilo instruction for all request types (including
+        speculative)]
+  tma_info_memory_l2hpki_load
+       [L2 cache hits per kilo instruction for all demand loads (including
+        speculative)]
+  tma_info_memory_l2mpki
+       [L2 cache true misses per kilo instruction for retired demand loads]
+  tma_info_memory_l2mpki_all
+       [L2 cache ([RKL+] true) misses per kilo instruction for all request
+        types (including speculative)]
+  tma_info_memory_l2mpki_load
+       [L2 cache ([RKL+] true) misses per kilo instruction for all demand
+        loads (including speculative)]
+  tma_l1_bound
+       [This metric estimates how often the CPU was stalled without loads
+        missing the L1 Data (L1D) cache]
+  tma_l2_bound
+       [This metric estimates how often the CPU was stalled due to L2 cache
+        accesses by loads]
+  tma_l3_bound
+       [This metric estimates how often the CPU was stalled due to loads
+        accesses to L3 cache or contended with a sibling Core]
+
+CacheMisses: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_memory_l2mpki_rfo
+       [Offcore requests (L2 cache miss) per kilo instruction for demand RFOs]
+
+CodeGen: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_branches_cond_nt
+       [Fraction of branches that are non-taken conditionals]
+  tma_info_branches_cond_tk
+       [Fraction of branches that are taken conditionals]
+
+Compute: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_core_bound
+       [This metric represents fraction of slots where Core non-memory issues
+        were of a bottleneck]
+  tma_fp_scalar
+       [This metric approximates arithmetic floating-point (FP) scalar uops
+        fraction the CPU has retired]
+  tma_fp_vector
+       [This metric approximates arithmetic floating-point (FP) vector uops
+        fraction the CPU has retired aggregated across all vector widths]
+  tma_fp_vector_128b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 128-bit wide vectors]
+  tma_fp_vector_256b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 256-bit wide vectors]
+  tma_int_vector_128b
+       [This metric represents 128-bit vector Integer ADD/SUB/SAD or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_int_vector_256b
+       [This metric represents 256-bit vector Integer ADD/SUB/SAD/MUL or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_port_0
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd branch)]
+  tma_x87_use
+       [This metric serves as an approximation of legacy x87 usage]
+
+Cor: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_compute_bound_est
+       [Total pipeline cost when the execution is compute-bound - an
+        estimation]
+  tma_bottleneck_irregular_overhead
+       [Total pipeline cost of irregular execution (e.g]
+  tma_bottleneck_other_bottlenecks
+       [Total pipeline cost of remaining bottlenecks in the back-end]
+  tma_info_botlnk_l0_core_bound_likely
+       [Probability of Core Bound bottleneck hidden by SMT-profiling artifacts]
+  tma_info_core_fp_arith_utilization
+       [Actual per-core usage of the Floating Point non-X87 execution units
+        (regardless of precision or vector-width)]
+  tma_info_core_ilp
+       [Instruction-Level-Parallelism (average number of uops executed when
+        there is execution) per thread (logical-processor)]
+  tma_info_pipeline_execute
+       [Mem;Backend;CacheHits]
+  tma_info_system_gflops
+       [Giga Floating Point Operations Per Second]
+  tma_info_thread_execute_per_issue
+       [The ratio of Executed- by Issued-Uops]
+
+DSB: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_dsb
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to DSB (decoded uop cache) fetch pipeline]
+  tma_info_botlnk_l2_dsb_bandwidth
+       [Total pipeline cost of DSB (uop cache) hits - subset of the
+        Instruction_Fetch_BW Bottleneck]
+  tma_info_frontend_dsb_coverage
+       [Fraction of Uops delivered by the DSB (aka Decoded ICache; or Uop
+        Cache)]
+
+DSBmiss: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_decoder0_alone
+       [This metric represents fraction of cycles where decoder-0 was the only
+        active decoder]
+  tma_dsb_switches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        switches from DSB to MITE pipelines]
+  tma_info_botlnk_l2_dsb_misses
+       [Total pipeline cost of DSB (uop cache) misses - subset of the
+        Instruction_Fetch_BW Bottleneck]
+  tma_info_frontend_dsb_switch_cost
+       [Average number of cycles of a switch from the DSB fetch-unit to MITE
+        fetch unit - see DSB_Switches tree node for details]
+  tma_info_frontend_ipdsb_miss_ret
+       [Instructions per non-speculative DSB miss (lower number means higher
+        occurrence rate)]
+  tma_mite
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the MITE pipeline (the legacy decode pipeline)]
+
+DataSharing: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+
+Default:
+  CPUs_utilized
+       [Average CPU utilization]
+  backend_cycles_idle
+       [Backend stalls per cycle]
+  branch_frequency
+       [Branches per CPU second]
+  branch_miss_rate
+       [Branch miss rate]
+  cs_per_second
+       [Context switches per CPU second]
+  cycles_frequency
+       [Cycles per CPU second]
+  frontend_cycles_idle
+       [Frontend stalls per cycle]
+  insn_per_cycle
+       [Instructions Per Cycle]
+  migrations_per_second
+       [Process migrations to a new CPU per CPU second]
+  page_faults_per_second
+       [Page faults per CPU second]
+  stalled_cycles_per_instruction
+       [Max front or backend stalls per instruction]
+  tma_backend_bound
+       [This category represents fraction of slots where no uops are being
+        delivered due to a lack of required resources for accepting new uops
+        in the Backend]
+  tma_bad_speculation
+       [This category represents fraction of slots wasted due to incorrect
+        speculations]
+  tma_frontend_bound
+       [This category represents fraction of slots where the processor's
+        Frontend undersupplies its Backend]
+  tma_retiring
+       [This category represents fraction of slots utilized by useful work
+        i.e. issued uops that eventually get retired]
+
+Default2:
+  l1d_miss_rate
+       [L1D miss rate]
+  llc_miss_rate
+       [LLC miss rate]
+
+Default3:
+  dtlb_miss_rate
+       [dTLB miss rate]
+  itlb_miss_rate
+       [iTLB miss rate]
+  l1i_miss_rate
+       [L1I miss rate]
+
+Default4:
+  l1_prefetch_miss_rate
+       [L1 prefetch miss rate]
+
+Fed: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_big_code
+       [Total pipeline cost of instruction fetch related bottlenecks by large
+        code footprint programs (i-side cache; TLB and BTB misses)]
+  tma_bottleneck_instruction_fetch_bw
+       [Total pipeline cost of instruction fetch bandwidth related bottlenecks
+        (when the front-end could not sustain operations delivery to the
+        back-end)]
+  tma_info_botlnk_l2_dsb_bandwidth
+       [Total pipeline cost of DSB (uop cache) hits - subset of the
+        Instruction_Fetch_BW Bottleneck]
+  tma_info_botlnk_l2_dsb_misses
+       [Total pipeline cost of DSB (uop cache) misses - subset of the
+        Instruction_Fetch_BW Bottleneck]
+  tma_info_botlnk_l2_ic_misses
+       [Total pipeline cost of Instruction Cache misses - subset of the
+        Big_Code Bottleneck]
+  tma_info_frontend_dsb_coverage
+       [Fraction of Uops delivered by the DSB (aka Decoded ICache; or Uop
+        Cache)]
+  tma_info_frontend_fetch_upc
+       [Average number of Uops issued by front-end when it issued something]
+  tma_info_frontend_icache_miss_latency
+       [Average Latency for L1 instruction cache misses]
+  tma_info_frontend_ipdsb_miss_ret
+       [Instructions per non-speculative DSB miss (lower number means higher
+        occurrence rate)]
+  tma_info_frontend_ipunknown_branch
+       [Instructions per speculative Unknown Branch Misprediction (BAClear)
+        (lower number means higher occurrence rate)]
+  tma_info_frontend_lsd_coverage
+       [Fraction of Uops delivered by the LSD (Loop Stream Detector; aka Loop
+        Cache)]
+  tma_info_frontend_unknown_branch_cost
+       [Average number of cycles the front-end was delayed due to an Unknown
+        Branch detection]
+  tma_info_inst_mix_bptkbranch
+       [Branch instructions per taken branch]
+  tma_info_inst_mix_ipbranch
+       [Instructions per Branch (lower number means higher occurrence rate)]
+  tma_info_inst_mix_ipcall
+       [Instructions per (near) call (lower number means higher occurrence
+        rate)]
+  tma_info_inst_mix_iptb
+       [Instructions per taken branch]
+  tma_info_memory_tlb_code_stlb_mpki
+       [STLB (2nd level TLB) code speculative misses per kilo instruction
+        (misses of any page-size that complete the page walk)]
+  tma_info_pipeline_fetch_dsb
+       [Average number of uops fetched from DSB per cycle]
+  tma_info_pipeline_fetch_lsd
+       [Average number of uops fetched from LSD per cycle]
+  tma_info_pipeline_fetch_mite
+       [Average number of uops fetched from MITE per cycle]
+  tma_info_thread_uptb
+       [Uops per taken branch]
+
+FetchBW: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_instruction_fetch_bw
+       [Total pipeline cost of instruction fetch bandwidth related bottlenecks
+        (when the front-end could not sustain operations delivery to the
+        back-end)]
+  tma_decoder0_alone
+       [This metric represents fraction of cycles where decoder-0 was the only
+        active decoder]
+  tma_dsb
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to DSB (decoded uop cache) fetch pipeline]
+  tma_fetch_bandwidth
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend bandwidth issues]
+  tma_info_botlnk_l2_dsb_bandwidth
+       [Total pipeline cost of DSB (uop cache) hits - subset of the
+        Instruction_Fetch_BW Bottleneck]
+  tma_info_frontend_dsb_coverage
+       [Fraction of Uops delivered by the DSB (aka Decoded ICache; or Uop
+        Cache)]
+  tma_info_frontend_fetch_upc
+       [Average number of Uops issued by front-end when it issued something]
+  tma_info_frontend_tbpc
+       [Taken Branches retired Per Cycle]
+  tma_info_inst_mix_iptb
+       [Instructions per taken branch]
+  tma_info_pipeline_fetch_dsb
+       [Average number of uops fetched from DSB per cycle]
+  tma_info_pipeline_fetch_lsd
+       [Average number of uops fetched from LSD per cycle]
+  tma_info_pipeline_fetch_mite
+       [Average number of uops fetched from MITE per cycle]
+  tma_info_thread_uptb
+       [Uops per taken branch]
+  tma_lsd
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to LSD (Loop Stream Detector) unit]
+  tma_mite
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the MITE pipeline (the legacy decode pipeline)]
+
+FetchLat: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_branch_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers]
+  tma_code_l2_hit
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that hit in the L2 cache]
+  tma_code_l2_miss
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that miss in the L2 cache]
+  tma_code_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) ITLB was missed by instructions fetches,that later on hit in
+        second-level TLB (STLB)]
+  tma_code_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by instruction fetches,performing a hardware
+        page walk]
+  tma_code_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for (instruction)
+        code accesses]
+  tma_code_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for (instruction) code
+        accesses]
+  tma_dsb_switches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        switches from DSB to MITE pipelines]
+  tma_icache_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        instruction cache misses]
+  tma_info_botlnk_l2_ic_misses
+       [Total pipeline cost of Instruction Cache misses - subset of the
+        Big_Code Bottleneck]
+  tma_info_frontend_icache_miss_latency
+       [Average Latency for L1 instruction cache misses]
+  tma_itlb_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Instruction TLB (ITLB) misses]
+  tma_lcp
+       [This metric represents fraction of cycles CPU was stalled due to
+        Length Changing Prefixes (LCPs)]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+  tma_unknown_branches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        new branch address clears]
+
+Flops: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_fp_scalar
+       [This metric approximates arithmetic floating-point (FP) scalar uops
+        fraction the CPU has retired]
+  tma_fp_vector
+       [This metric approximates arithmetic floating-point (FP) vector uops
+        fraction the CPU has retired aggregated across all vector widths]
+  tma_fp_vector_128b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 128-bit wide vectors]
+  tma_fp_vector_256b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 256-bit wide vectors]
+  tma_info_core_flopc
+       [Floating Point Operations Per Cycle]
+  tma_info_core_fp_arith_utilization
+       [Actual per-core usage of the Floating Point non-X87 execution units
+        (regardless of precision or vector-width)]
+  tma_info_inst_mix_iparith
+       [Instructions per FP Arithmetic instruction (lower number means higher
+        occurrence rate)]
+  tma_info_inst_mix_iparith_avx128
+       [Instructions per FP Arithmetic AVX/SSE 128-bit instruction (lower
+        number means higher occurrence rate)]
+  tma_info_inst_mix_iparith_avx256
+       [Instructions per FP Arithmetic AVX* 256-bit instruction (lower number
+        means higher occurrence rate)]
+  tma_info_inst_mix_iparith_scalar_dp
+       [Instructions per FP Arithmetic Scalar Double-Precision instruction
+        (lower number means higher occurrence rate)]
+  tma_info_inst_mix_iparith_scalar_sp
+       [Instructions per FP Arithmetic Scalar Single-Precision instruction
+        (lower number means higher occurrence rate)]
+  tma_info_inst_mix_ipflop
+       [Instructions per Floating Point (FP) Operation (lower number means
+        higher occurrence rate)]
+  tma_info_inst_mix_ippause
+       [Instructions per PAUSE (lower number means higher occurrence rate)]
+  tma_info_system_gflops
+       [Giga Floating Point Operations Per Second]
+
+FpScalar: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_inst_mix_iparith_scalar_dp
+       [Instructions per FP Arithmetic Scalar Double-Precision instruction
+        (lower number means higher occurrence rate)]
+  tma_info_inst_mix_iparith_scalar_sp
+       [Instructions per FP Arithmetic Scalar Single-Precision instruction
+        (lower number means higher occurrence rate)]
+
+FpVector: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_inst_mix_iparith_avx128
+       [Instructions per FP Arithmetic AVX/SSE 128-bit instruction (lower
+        number means higher occurrence rate)]
+  tma_info_inst_mix_iparith_avx256
+       [Instructions per FP Arithmetic AVX* 256-bit instruction (lower number
+        means higher occurrence rate)]
+  tma_info_inst_mix_ippause
+       [Instructions per PAUSE (lower number means higher occurrence rate)]
+
+Frontend: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_big_code
+       [Total pipeline cost of instruction fetch related bottlenecks by large
+        code footprint programs (i-side cache; TLB and BTB misses)]
+  tma_bottleneck_instruction_fetch_bw
+       [Total pipeline cost of instruction fetch bandwidth related bottlenecks
+        (when the front-end could not sustain operations delivery to the
+        back-end)]
+  tma_fetch_bandwidth
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend bandwidth issues]
+  tma_fetch_latency
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend latency issues]
+  tma_info_inst_mix_iptb
+       [Instructions per taken branch]
+
+HPC: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_avx_assists
+       [This metric estimates fraction of slots the CPU retired uops as a
+        result of handing SSE to AVX* or AVX* to SSE transition Assists]
+  tma_fp_arith
+       [This metric represents overall arithmetic floating-point (FP)
+        operations fraction the CPU has executed (retired)]
+  tma_fp_assists
+       [This metric roughly estimates fraction of slots the CPU retired uops
+        as a result of handing Floating Point (FP) Assists]
+  tma_info_core_fp_arith_utilization
+       [Actual per-core usage of the Floating Point non-X87 execution units
+        (regardless of precision or vector-width)]
+  tma_info_system_cpu_utilization
+       [Average CPU Utilization (percentage)]
+  tma_info_system_dram_bw_use
+       [Average external Memory Bandwidth Use for reads and writes [GB / sec]]
+  tma_info_system_gflops
+       [Giga Floating Point Operations Per Second]
+  tma_shuffles_256b
+       [This metric represents fraction of slots where the CPU was retiring
+        Shuffle operations of 256-bit vector size (FP or Integer)]
+
+IcMiss: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_big_code
+       [Total pipeline cost of instruction fetch related bottlenecks by large
+        code footprint programs (i-side cache; TLB and BTB misses)]
+  tma_code_l2_hit
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that hit in the L2 cache]
+  tma_code_l2_miss
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that miss in the L2 cache]
+  tma_icache_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        instruction cache misses]
+  tma_info_botlnk_l2_ic_misses
+       [Total pipeline cost of Instruction Cache misses - subset of the
+        Big_Code Bottleneck]
+  tma_info_frontend_icache_miss_latency
+       [Average Latency for L1 instruction cache misses]
+  tma_info_frontend_l2mpki_code
+       [L2 cache true code cacheline misses per kilo instruction]
+  tma_info_frontend_l2mpki_code_all
+       [L2 cache speculative code cacheline misses per kilo instruction]
+
+Ifetch: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_bottleneck_%_ifetch_miss_bound_cycles
+       [Percentage of time that allocation and retirement is stalled by the
+        Frontend Cluster due to an Ifetch Miss,either Icache or ITLB Miss]
+
+InsType: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_inst_mix_iparith
+       [Instructions per FP Arithmetic instruction (lower number means higher
+        occurrence rate)]
+  tma_info_inst_mix_iparith_avx128
+       [Instructions per FP Arithmetic AVX/SSE 128-bit instruction (lower
+        number means higher occurrence rate)]
+  tma_info_inst_mix_iparith_avx256
+       [Instructions per FP Arithmetic AVX* 256-bit instruction (lower number
+        means higher occurrence rate)]
+  tma_info_inst_mix_iparith_scalar_dp
+       [Instructions per FP Arithmetic Scalar Double-Precision instruction
+        (lower number means higher occurrence rate)]
+  tma_info_inst_mix_iparith_scalar_sp
+       [Instructions per FP Arithmetic Scalar Single-Precision instruction
+        (lower number means higher occurrence rate)]
+  tma_info_inst_mix_ipbranch
+       [Instructions per Branch (lower number means higher occurrence rate)]
+  tma_info_inst_mix_ipflop
+       [Instructions per Floating Point (FP) Operation (lower number means
+        higher occurrence rate)]
+  tma_info_inst_mix_ipload
+       [Instructions per Load (lower number means higher occurrence rate)]
+  tma_info_inst_mix_ippause
+       [Instructions per PAUSE (lower number means higher occurrence rate)]
+  tma_info_inst_mix_ipstore
+       [Instructions per Store (lower number means higher occurrence rate)]
+
+IntVector: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_int_vector_128b
+       [This metric represents 128-bit vector Integer ADD/SUB/SAD or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_int_vector_256b
+       [This metric represents 256-bit vector Integer ADD/SUB/SAD/MUL or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+
+LSD: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_frontend_lsd_coverage
+       [Fraction of Uops delivered by the LSD (Loop Stream Detector; aka Loop
+        Cache)]
+  tma_lsd
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to LSD (Loop Stream Detector) unit]
+
+Load_Store_Miss: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_bottleneck_%_load_miss_bound_cycles
+       [Percentage of time that retirement is stalled due to an L1 miss]
+
+LockCont: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_memory_synchronization
+       [Total pipeline cost of Memory Synchronization related bottlenecks
+        (data transfers and coherency updates across processors)]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+  tma_info_memory_latency_load_l2_miss_latency
+       [Average Latency for L2 cache miss demand Loads]
+  tma_lock_latency
+       [This metric represents fraction of cycles the CPU spent handling cache
+        misses due to lock operations]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+
+MachineClears: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_clears_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Machine Clears]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+
+Machine_Clears: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_other_nukes
+       [This metric represents fraction of slots the CPU has wasted due to
+        Nukes (Machine Clears) not related to memory ordering]
+
+Mem:
+  tma_bottleneck_data_cache_memory_bandwidth
+       [Total pipeline cost of external Memory- or Cache-Bandwidth related
+        bottlenecks]
+  tma_bottleneck_data_cache_memory_latency
+       [Total pipeline cost of external Memory- or Cache-Latency related
+        bottlenecks]
+  tma_bottleneck_memory_data_tlbs
+       [Total pipeline cost of Memory Address Translation related bottlenecks
+        (data-side TLBs)]
+  tma_bottleneck_memory_synchronization
+       [Total pipeline cost of Memory Synchronization related bottlenecks
+        (data transfers and coherency updates across processors)]
+  tma_info_memory_core_l1d_cache_fill_bw_2t
+       [Average per-core data fill bandwidth to the L1 data cache [GB / sec]]
+  tma_info_memory_core_l2_cache_fill_bw_2t
+       [Average per-core data fill bandwidth to the L2 cache [GB / sec]]
+  tma_info_memory_core_l3_cache_access_bw_2t
+       [Average per-core data access bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_core_l3_cache_fill_bw_2t
+       [Average per-core data fill bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_fb_hpki
+       [Fill Buffer (FB) hits per kilo instructions for retired demand loads
+        (L1D misses that merge into ongoing miss-handling entries)]
+  tma_info_memory_l1d_cache_fill_bw
+       [Average per-thread data fill bandwidth to the L1 data cache [GB / sec]]
+  tma_info_memory_l1mpki
+       [L1 cache true misses per kilo instruction for retired demand loads]
+  tma_info_memory_l1mpki_load
+       [L1 cache true misses per kilo instruction for all demand loads
+        (including speculative)]
+  tma_info_memory_l2_cache_fill_bw
+       [Average per-thread data fill bandwidth to the L2 cache [GB / sec]]
+  tma_info_memory_l2hpki_all
+       [L2 cache hits per kilo instruction for all request types (including
+        speculative)]
+  tma_info_memory_l2hpki_load
+       [L2 cache hits per kilo instruction for all demand loads (including
+        speculative)]
+  tma_info_memory_l2mpki
+       [L2 cache true misses per kilo instruction for retired demand loads]
+  tma_info_memory_l2mpki_all
+       [L2 cache ([RKL+] true) misses per kilo instruction for all request
+        types (including speculative)]
+  tma_info_memory_l2mpki_load
+       [L2 cache ([RKL+] true) misses per kilo instruction for all demand
+        loads (including speculative)]
+  tma_info_memory_l3_cache_access_bw
+       [Average per-thread data access bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_l3_cache_fill_bw
+       [Average per-thread data fill bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_l3mpki
+       [L3 cache true misses per kilo instruction for retired demand loads]
+  tma_info_memory_load_miss_real_latency
+       [Actual Average Latency for L1 data-cache miss demand load operations
+        (in core cycles)]
+  tma_info_memory_mix_bus_lock_pki
+       ["Bus lock" per kilo instruction]
+  tma_info_memory_mix_uc_load_pki
+       [Un-cacheable retired load per kilo instruction]
+  tma_info_memory_mlp
+       [Memory-Level-Parallelism (average number of L1 miss demand load when
+        there is at least one such miss]
+  tma_info_memory_tlb_load_stlb_mpki
+       [STLB (2nd level TLB) data load speculative misses per kilo instruction
+        (misses of any page-size that complete the page walk)]
+  tma_info_memory_tlb_page_walks_utilization
+       [Utilization of the core's Page Walker(s) serving STLB misses triggered
+        by instruction/Load/Store accesses]
+  tma_info_memory_tlb_store_stlb_mpki
+       [STLB (2nd level TLB) data store speculative misses per kilo
+        instruction (misses of any page-size that complete the page walk)]
+  tma_info_system_mem_parallel_reads
+       [Average number of parallel data read requests to external memory]
+  tma_info_system_mem_read_latency
+       [Average latency of data read request to external memory (in
+        nanoseconds)]
+  tma_info_thread_cpi
+       [Cycles Per Instruction (per Logical Processor)]
+
+MemOffcore: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_system_dram_bw_use
+       [Average external Memory Bandwidth Use for reads and writes [GB / sec]]
+
+Mem_Exec: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_bottleneck_%_mem_exec_bound_cycles
+       [Percentage of time that retirement is stalled by the Memory Cluster
+        due to a pipeline stall]
+
+MemoryBW: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_data_cache_memory_bandwidth
+       [Total pipeline cost of external Memory- or Cache-Bandwidth related
+        bottlenecks]
+  tma_fb_full
+       [This metric does a *rough estimation* of how often L1D Fill Buffer
+        unavailability limited additional L1D miss memory access requests to
+        proceed]
+  tma_info_memory_core_l1d_cache_fill_bw_2t
+       [Average per-core data fill bandwidth to the L1 data cache [GB / sec]]
+  tma_info_memory_core_l2_cache_fill_bw_2t
+       [Average per-core data fill bandwidth to the L2 cache [GB / sec]]
+  tma_info_memory_core_l3_cache_access_bw_2t
+       [Average per-core data access bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_core_l3_cache_fill_bw_2t
+       [Average per-core data fill bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_l1d_cache_fill_bw
+       [Average per-thread data fill bandwidth to the L1 data cache [GB / sec]]
+  tma_info_memory_l2_cache_fill_bw
+       [Average per-thread data fill bandwidth to the L2 cache [GB / sec]]
+  tma_info_memory_l3_cache_access_bw
+       [Average per-thread data access bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_l3_cache_fill_bw
+       [Average per-thread data fill bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_mlp
+       [Memory-Level-Parallelism (average number of L1 miss demand load when
+        there is at least one such miss]
+  tma_info_system_dram_bw_use
+       [Average external Memory Bandwidth Use for reads and writes [GB / sec]]
+  tma_info_system_mem_parallel_reads
+       [Average number of parallel data read requests to external memory]
+  tma_mem_bandwidth
+       [This metric estimates fraction of cycles where the core's performance
+        was likely hurt due to approaching bandwidth limits of external memory
+        - DRAM ([SPR-HBM] and/or HBM)]
+  tma_sq_full
+       [This metric measures fraction of cycles where the Super Queue (SQ) was
+        full taking into account all request-types and both hardware SMT
+        threads (Logical Processors)]
+  tma_streaming_stores
+       [This metric estimates how often CPU was stalled due to Streaming store
+        memory accesses; Streaming store optimize out a read request required
+        by RFO stores]
+
+MemoryBound: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_dram_bound
+       [This metric estimates how often the CPU was stalled on accesses to
+        external memory (DRAM) by loads]
+  tma_info_memory_load_miss_real_latency
+       [Actual Average Latency for L1 data-cache miss demand load operations
+        (in core cycles)]
+  tma_info_memory_mlp
+       [Memory-Level-Parallelism (average number of L1 miss demand load when
+        there is at least one such miss]
+  tma_l1_bound
+       [This metric estimates how often the CPU was stalled without loads
+        missing the L1 Data (L1D) cache]
+  tma_l2_bound
+       [This metric estimates how often the CPU was stalled due to L2 cache
+        accesses by loads]
+  tma_l3_bound
+       [This metric estimates how often the CPU was stalled due to loads
+        accesses to L3 cache or contended with a sibling Core]
+  tma_store_bound
+       [This metric estimates how often CPU was stalled due to RFO store
+        memory accesses; RFO store issue a read-for-ownership request before
+        the write]
+
+MemoryLat: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_data_cache_memory_latency
+       [Total pipeline cost of external Memory- or Cache-Latency related
+        bottlenecks]
+  tma_info_memory_load_miss_real_latency
+       [Actual Average Latency for L1 data-cache miss demand load operations
+        (in core cycles)]
+  tma_info_system_mem_read_latency
+       [Average latency of data read request to external memory (in
+        nanoseconds)]
+  tma_l1_latency_dependency
+       [This metric ([SKL+] roughly; [LNL]) estimates fraction of cycles with
+        demand load accesses that hit the L1D cache]
+  tma_l2_hit_latency
+       [This metric represents fraction of cycles with demand load accesses
+        that hit the L2 cache under unloaded scenarios (possibly L2 latency
+        limited)]
+  tma_l3_hit_latency
+       [This metric estimates fraction of cycles with demand load accesses
+        that hit the L3 cache under unloaded scenarios (possibly L3 latency
+        limited)]
+  tma_mem_latency
+       [This metric estimates fraction of cycles where the performance was
+        likely hurt due to latency from external memory - DRAM ([SPR-HBM]
+        and/or HBM)]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+
+MemoryTLB: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_big_code
+       [Total pipeline cost of instruction fetch related bottlenecks by large
+        code footprint programs (i-side cache; TLB and BTB misses)]
+  tma_bottleneck_memory_data_tlbs
+       [Total pipeline cost of Memory Address Translation related bottlenecks
+        (data-side TLBs)]
+  tma_code_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) ITLB was missed by instructions fetches,that later on hit in
+        second-level TLB (STLB)]
+  tma_code_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by instruction fetches,performing a hardware
+        page walk]
+  tma_code_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for (instruction)
+        code accesses]
+  tma_code_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for (instruction) code
+        accesses]
+  tma_dtlb_load
+       [This metric roughly estimates the fraction of cycles where the Data
+        TLB (DTLB) was missed by load accesses]
+  tma_dtlb_store
+       [This metric roughly estimates the fraction of cycles spent handling
+        first-level data TLB store misses]
+  tma_info_memory_tlb_code_stlb_mpki
+       [STLB (2nd level TLB) code speculative misses per kilo instruction
+        (misses of any page-size that complete the page walk)]
+  tma_info_memory_tlb_load_stlb_mpki
+       [STLB (2nd level TLB) data load speculative misses per kilo instruction
+        (misses of any page-size that complete the page walk)]
+  tma_info_memory_tlb_page_walks_utilization
+       [Utilization of the core's Page Walker(s) serving STLB misses triggered
+        by instruction/Load/Store accesses]
+  tma_info_memory_tlb_store_stlb_mpki
+       [STLB (2nd level TLB) data store speculative misses per kilo
+        instruction (misses of any page-size that complete the page walk)]
+  tma_itlb_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Instruction TLB (ITLB) misses]
+  tma_load_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) DTLB was missed by load accesses,that later on hit in
+        second-level TLB (STLB)]
+  tma_load_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by load accesses,performing a hardware page walk]
+  tma_load_stlb_miss_1g
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 1 GB pages for data load accesses]
+  tma_load_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for data load
+        accesses]
+  tma_load_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for data load accesses]
+  tma_store_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the TLB was
+        missed by store accesses,hitting in the second-level TLB (STLB)]
+  tma_store_stlb_miss
+       [This metric estimates the fraction of cycles where the STLB was missed
+        by store accesses,performing a hardware page walk]
+  tma_store_stlb_miss_1g
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 1 GB pages for data store accesses]
+  tma_store_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for data store
+        accesses]
+  tma_store_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for data store accesses]
+
+Memory_BW: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_memory_latency_data_l2_mlp
+       [Average Parallel L2 cache miss data reads]
+  tma_info_memory_latency_load_l2_mlp
+       [Average Parallel L2 cache miss demand Loads]
+
+Memory_Lat: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_memory_latency_load_l2_miss_latency
+       [Average Latency for L2 cache miss demand Loads]
+  tma_info_memory_latency_load_l3_miss_latency
+       [Average Latency for L3 cache miss demand Loads]
+
+MicroSeq: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_pipeline_ipassist
+       [Instructions per a microcode Assist invocation]
+  tma_info_pipeline_strings_cycles
+       [Estimated fraction of retirement-cycles dealing with repeat
+        instructions]
+  tma_microcode_sequencer
+       [This metric represents fraction of slots the CPU was retiring uops
+        fetched by the Microcode Sequencer (MS) unit]
+  tma_ms
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the Microcode Sequencer (MS) unit - see
+        Microcode_Sequencer node for details]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+
+OS: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_system_ipfarbranch
+       [Instructions per Far Branch ( Far Branches apply upon transition from
+        application to operating system,handling interrupts,exceptions) [lower
+        number means higher occurrence rate]]
+  tma_info_system_kernel_cpi
+       [Cycles Per Instruction for the Operating System (OS) Kernel mode]
+  tma_info_system_kernel_utilization
+       [Fraction of cycles spent in the Operating System (OS) Kernel mode]
+
+Offcore: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_data_cache_memory_bandwidth
+       [Total pipeline cost of external Memory- or Cache-Bandwidth related
+        bottlenecks]
+  tma_bottleneck_data_cache_memory_latency
+       [Total pipeline cost of external Memory- or Cache-Latency related
+        bottlenecks]
+  tma_bottleneck_memory_data_tlbs
+       [Total pipeline cost of Memory Address Translation related bottlenecks
+        (data-side TLBs)]
+  tma_bottleneck_memory_synchronization
+       [Total pipeline cost of Memory Synchronization related bottlenecks
+        (data transfers and coherency updates across processors)]
+  tma_bottleneck_other_bottlenecks
+       [Total pipeline cost of remaining bottlenecks in the back-end]
+  tma_code_l2_hit
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that hit in the L2 cache]
+  tma_code_l2_miss
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that miss in the L2 cache]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_data_sharing
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to data-sharing accesses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+  tma_info_memory_core_l3_cache_access_bw_2t
+       [Average per-core data access bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_l2mpki_all
+       [L2 cache ([RKL+] true) misses per kilo instruction for all request
+        types (including speculative)]
+  tma_info_memory_l2mpki_rfo
+       [Offcore requests (L2 cache miss) per kilo instruction for demand RFOs]
+  tma_info_memory_l3_cache_access_bw
+       [Average per-thread data access bandwidth to the L3 cache [GB / sec]]
+  tma_info_memory_latency_data_l2_mlp
+       [Average Parallel L2 cache miss data reads]
+  tma_info_memory_latency_load_l2_miss_latency
+       [Average Latency for L2 cache miss demand Loads]
+  tma_info_memory_latency_load_l2_mlp
+       [Average Parallel L2 cache miss demand Loads]
+  tma_info_memory_latency_load_l3_miss_latency
+       [Average Latency for L3 cache miss demand Loads]
+  tma_lock_latency
+       [This metric represents fraction of cycles the CPU spent handling cache
+        misses due to lock operations]
+  tma_mem_bandwidth
+       [This metric estimates fraction of cycles where the core's performance
+        was likely hurt due to approaching bandwidth limits of external memory
+        - DRAM ([SPR-HBM] and/or HBM)]
+  tma_mem_latency
+       [This metric estimates fraction of cycles where the performance was
+        likely hurt due to latency from external memory - DRAM ([SPR-HBM]
+        and/or HBM)]
+  tma_sq_full
+       [This metric measures fraction of cycles where the Super Queue (SQ) was
+        full taking into account all request-types and both hardware SMT
+        threads (Logical Processors)]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+  tma_streaming_stores
+       [This metric estimates how often CPU was stalled due to Streaming store
+        memory accesses; Streaming store optimize out a read request required
+        by RFO stores]
+
+PGO: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_frontend_bound
+       [This category represents fraction of slots where the processor's
+        Frontend undersupplies its Backend]
+  tma_info_branches_cond_nt
+       [Fraction of branches that are non-taken conditionals]
+  tma_info_branches_cond_tk
+       [Fraction of branches that are taken conditionals]
+  tma_info_inst_mix_bptkbranch
+       [Branch instructions per taken branch]
+  tma_info_inst_mix_ipcall
+       [Instructions per (near) call (lower number means higher occurrence
+        rate)]
+  tma_info_inst_mix_iptb
+       [Instructions per taken branch]
+
+Pipeline: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_fused_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        fused instructions -- where one uop can represent multiple contiguous
+        instructions]
+  tma_info_core_ilp
+       [Instruction-Level-Parallelism (average number of uops executed when
+        there is execution) per thread (logical-processor)]
+  tma_info_pipeline_execute
+       [Mem;Backend;CacheHits]
+  tma_info_pipeline_ipassist
+       [Instructions per a microcode Assist invocation]
+  tma_info_pipeline_retire
+       [Average number of Uops retired in cycles where at least one uop has
+        retired]
+  tma_info_pipeline_strings_cycles
+       [Estimated fraction of retirement-cycles dealing with repeat
+        instructions]
+  tma_info_thread_clks
+       [Per-Logical Processor actual clocks when the Logical Processor is
+        active]
+  tma_info_thread_cpi
+       [Cycles Per Instruction (per Logical Processor)]
+  tma_info_thread_execute_per_issue
+       [The ratio of Executed- by Issued-Uops]
+  tma_info_thread_uoppi
+       [Uops Per Instruction]
+  tma_int_operations
+       [This metric represents overall Integer (Int) select operations
+        fraction the CPU has executed (retired)]
+  tma_int_vector_128b
+       [This metric represents 128-bit vector Integer ADD/SUB/SAD or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_int_vector_256b
+       [This metric represents 256-bit vector Integer ADD/SUB/SAD/MUL or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_memory_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        memory operations -- uops for memory load or store accesses]
+  tma_non_fused_branches
+       [This metric represents fraction of slots where the CPU was retiring
+        branch instructions that were not fused]
+  tma_nop_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        NOP (no op) instructions]
+  tma_other_light_ops
+       [This metric represents the remaining light uops fraction the CPU has
+        executed - remaining means not covered by other sibling nodes]
+  tma_shuffles_256b
+       [This metric represents fraction of slots where the CPU was retiring
+        Shuffle operations of 256-bit vector size (FP or Integer)]
+
+PortsUtil: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_core_ilp
+       [Instruction-Level-Parallelism (average number of uops executed when
+        there is execution) per thread (logical-processor)]
+  tma_info_pipeline_execute
+       [Mem;Backend;CacheHits]
+  tma_ports_utilization
+       [This metric estimates fraction of cycles the CPU performance was
+        potentially limited due to Core computation issues (non
+        divider-related)]
+  tma_ports_utilized_0
+       [This metric represents fraction of cycles CPU executed no uops on any
+        execution port (Logical Processor cycles since ICL,Physical Core
+        cycles otherwise)]
+  tma_ports_utilized_1
+       [This metric represents fraction of cycles where the CPU executed total
+        of 1 uop per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+  tma_ports_utilized_2
+       [This metric represents fraction of cycles CPU executed total of 2 uops
+        per cycle on all execution ports (Logical Processor cycles since ICL,
+        Physical Core cycles otherwise)]
+  tma_ports_utilized_3m
+       [This metric represents fraction of cycles CPU executed total of 3 or
+        more uops per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+  tma_serializing_operation
+       [This metric represents fraction of cycles the CPU issue-pipeline was
+        stalled due to serializing operations]
+
+Power: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  C10_Pkg_Residency
+       [C10 residency percent per package]
+  C1_Core_Residency
+       [C1 residency percent per core]
+  C2_Pkg_Residency
+       [C2 residency percent per package]
+  C3_Pkg_Residency
+       [C3 residency percent per package]
+  C6_Core_Residency
+       [C6 residency percent per core]
+  C6_Pkg_Residency
+       [C6 residency percent per package]
+  C7_Core_Residency
+       [C7 residency percent per core]
+  C8_Pkg_Residency
+       [C8 residency percent per package]
+  tma_info_core_epc
+       [uops Executed per Cycle]
+  tma_info_system_core_frequency
+       [Measured Average Core Frequency for unhalted processors [GHz]]
+  tma_info_system_power
+       [Total package Power in Watts]
+  tma_info_system_turbo_utilization
+       [Average Frequency Utilization relative nominal frequency]
+
+Prefetches: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_inst_mix_ipswpf
+       [Instructions per Software prefetch instruction (of any type:
+        NTA/T0/T1/T2/Prefetch) (lower number means higher occurrence rate)]
+  tma_info_memory_prefetches_useless_hwpf
+       [Rate of L2 HW prefetched lines that were not used by demand accesses]
+
+Ret: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_bottleneck_branching_overhead
+       [Total pipeline cost of instructions used for program control-flow - a
+        subset of the Retiring category in TMA]
+  tma_bottleneck_irregular_overhead
+       [Total pipeline cost of irregular execution (e.g]
+  tma_bottleneck_useful_work
+       [Total pipeline cost of "useful operations" - the portion of Retiring
+        category not covered by Branching_Overhead nor Irregular_Overhead]
+  tma_info_core_coreipc
+       [Instructions Per Cycle across hyper-threads (per physical core)]
+  tma_info_core_flopc
+       [Floating Point Operations Per Cycle]
+  tma_info_pipeline_ipassist
+       [Instructions per a microcode Assist invocation]
+  tma_info_pipeline_retire
+       [Average number of Uops retired in cycles where at least one uop has
+        retired]
+  tma_info_pipeline_strings_cycles
+       [Estimated fraction of retirement-cycles dealing with repeat
+        instructions]
+  tma_info_thread_ipc
+       [Instructions Per Cycle (per Logical Processor)]
+  tma_info_thread_uoppi
+       [Uops Per Instruction]
+
+Retire: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_heavy_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        heavy-weight operations -- instructions that require two or more uops
+        or micro-coded sequences]
+  tma_info_pipeline_ipassist
+       [Instructions per a microcode Assist invocation]
+  tma_info_thread_uoppi
+       [Uops Per Instruction]
+  tma_light_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        light-weight operations -- instructions that require no more than one
+        uop (micro-operation)]
+
+SMT: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_botlnk_l0_core_bound_likely
+       [Probability of Core Bound bottleneck hidden by SMT-profiling artifacts]
+  tma_info_core_core_clks
+       [Core actual clocks when any Logical Processor is active on the
+        Physical Core]
+  tma_info_core_coreipc
+       [Instructions Per Cycle across hyper-threads (per physical core)]
+  tma_info_pipeline_execute
+       [Mem;Backend;CacheHits]
+  tma_info_system_smt_2t_utilization
+       [Fraction of cycles where both hardware Logical Processors were active]
+  tma_info_thread_slots_utilization
+       [Fraction of Physical Core issue-slots utilized by this Logical
+        Processor]
+
+Snoop: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_data_sharing
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to data-sharing accesses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+
+SoC: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  UNCORE_FREQ
+       [Uncore frequency per die [GHZ]]
+  tma_info_system_dram_bw_use
+       [Average external Memory Bandwidth Use for reads and writes [GB / sec]]
+  tma_info_system_mem_parallel_reads
+       [Average number of parallel data read requests to external memory]
+  tma_info_system_mem_read_latency
+       [Average latency of data read request to external memory (in
+        nanoseconds)]
+  tma_info_system_power
+       [Total package Power in Watts]
+  tma_info_system_socket_clks
+       [Socket actual clocks when any core is active on that socket]
+  tma_info_system_uncore_frequency
+       [Measured Average Uncore Frequency for the SoC [GHz]]
+
+Summary: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_inst_mix_instructions
+       [Total number of retired Instructions]
+  tma_info_system_core_frequency
+       [Measured Average Core Frequency for unhalted processors [GHz]]
+  tma_info_system_cpu_utilization
+       [Average CPU Utilization (percentage)]
+  tma_info_system_cpus_utilized
+       [Average number of utilized CPUs]
+  tma_info_system_kernel_utilization
+       [Fraction of cycles spent in Kernel mode]
+  tma_info_system_mux
+       [PerfMon Event Multiplexing accuracy indicator]
+  tma_info_system_time
+       [Run duration time in seconds]
+  tma_info_thread_ipc
+       [Instructions Per Cycle (per Logical Processor)]
+
+TmaL1: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_backend_bound
+       [This category represents fraction of slots where no uops are being
+        delivered due to a lack of required resources for accepting new uops
+        in the Backend]
+  tma_bad_speculation
+       [This category represents fraction of slots wasted due to incorrect
+        speculations]
+  tma_frontend_bound
+       [This category represents fraction of slots where the processor's
+        Frontend undersupplies its Backend]
+  tma_info_core_coreipc
+       [Instructions Per Cycle across hyper-threads (per physical core)]
+  tma_info_inst_mix_instructions
+       [Total number of retired Instructions]
+  tma_info_thread_slots
+       [Total issue-pipeline slots (per-Physical Core till ICL; per-Logical
+        Processor ICL onward)]
+  tma_info_thread_slots_utilization
+       [Fraction of Physical Core issue-slots utilized by this Logical
+        Processor]
+  tma_retiring
+       [This category represents fraction of slots utilized by useful work
+        i.e. issued uops that eventually get retired]
+
+TmaL2: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_branch_mispredicts
+       [This metric represents fraction of slots the CPU has wasted due to
+        Branch Misprediction]
+  tma_core_bound
+       [This metric represents fraction of slots where Core non-memory issues
+        were of a bottleneck]
+  tma_fetch_bandwidth
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend bandwidth issues]
+  tma_fetch_latency
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend latency issues]
+  tma_heavy_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        heavy-weight operations -- instructions that require two or more uops
+        or micro-coded sequences]
+  tma_light_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        light-weight operations -- instructions that require no more than one
+        uop (micro-operation)]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+  tma_memory_bound
+       [This metric represents fraction of slots the Memory subsystem within
+        the Backend was a bottleneck]
+
+TmaL3mem: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_dram_bound
+       [This metric estimates how often the CPU was stalled on accesses to
+        external memory (DRAM) by loads]
+  tma_l1_bound
+       [This metric estimates how often the CPU was stalled without loads
+        missing the L1 Data (L1D) cache]
+  tma_l2_bound
+       [This metric estimates how often the CPU was stalled due to L2 cache
+        accesses by loads]
+  tma_l3_bound
+       [This metric estimates how often the CPU was stalled due to loads
+        accesses to L3 cache or contended with a sibling Core]
+  tma_store_bound
+       [This metric estimates how often CPU was stalled due to RFO store
+        memory accesses; RFO store issue a read-for-ownership request before
+        the write]
+
+TopdownL1: [Metrics for top-down breakdown at level 1]
+  tma_backend_bound
+       [This category represents fraction of slots where no uops are being
+        delivered due to a lack of required resources for accepting new uops
+        in the Backend]
+  tma_bad_speculation
+       [This category represents fraction of slots wasted due to incorrect
+        speculations]
+  tma_frontend_bound
+       [This category represents fraction of slots where the processor's
+        Frontend undersupplies its Backend]
+  tma_retiring
+       [This category represents fraction of slots utilized by useful work
+        i.e. issued uops that eventually get retired]
+
+TopdownL2: [Metrics for top-down breakdown at level 2]
+  tma_branch_mispredicts
+       [This metric represents fraction of slots the CPU has wasted due to
+        Branch Misprediction]
+  tma_core_bound
+       [This metric represents fraction of slots where Core non-memory issues
+        were of a bottleneck]
+  tma_fetch_bandwidth
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend bandwidth issues]
+  tma_fetch_latency
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend latency issues]
+  tma_heavy_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        heavy-weight operations -- instructions that require two or more uops
+        or micro-coded sequences]
+  tma_ifetch_bandwidth
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to frontend bandwidth restrictions due to decode,
+        predecode,cisc,and other limitations]
+  tma_ifetch_latency
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to frontend latency restrictions due to icache misses,
+        itlb misses,branch detection,and resteer limitations]
+  tma_light_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        light-weight operations -- instructions that require no more than one
+        uop (micro-operation)]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+  tma_memory_bound
+       [This metric represents fraction of slots the Memory subsystem within
+        the Backend was a bottleneck]
+  tma_resource_bound
+       [Counts the number of cycles the core is stalled due to a resource
+        limitation]
+
+TopdownL3: [Metrics for top-down breakdown at level 3]
+  tma_allocation_restriction
+       [Counts the number of issue slots that were not consumed by the backend
+        due to certain allocation restrictions]
+  tma_branch_detect
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to BACLEARS,which occurs when the Branch Target Buffer
+        (BTB) prediction or lack thereof,was corrected by a later branch
+        predictor in the frontend]
+  tma_branch_resteer
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to BTCLEARS,which occurs when the Branch Target Buffer
+        (BTB) predicts a taken branch]
+  tma_branch_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers]
+  tma_cisc
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to the microcode sequencer (MS)]
+  tma_decode
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to decode stalls]
+  tma_divider
+       [This metric represents fraction of cycles where the Divider unit was
+        active]
+  tma_dram_bound
+       [This metric estimates how often the CPU was stalled on accesses to
+        external memory (DRAM) by loads]
+  tma_dsb
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to DSB (decoded uop cache) fetch pipeline]
+  tma_dsb_switches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        switches from DSB to MITE pipelines]
+  tma_fast_nuke
+       [Counts the number of issue slots that were not consumed by the backend
+        due to a machine clear that does not require the use of microcode,
+        classified as a fast nuke,due to memory ordering,memory disambiguation
+        and memory renaming]
+  tma_few_uops_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        instructions that that are decoder into two or more uops]
+  tma_fp_arith
+       [This metric represents overall arithmetic floating-point (FP)
+        operations fraction the CPU has executed (retired)]
+  tma_fused_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        fused instructions -- where one uop can represent multiple contiguous
+        instructions]
+  tma_icache_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        instruction cache misses]
+  tma_int_operations
+       [This metric represents overall Integer (Int) select operations
+        fraction the CPU has executed (retired)]
+  tma_itlb_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Instruction TLB (ITLB) misses]
+  tma_l1_bound
+       [This metric estimates how often the CPU was stalled without loads
+        missing the L1 Data (L1D) cache]
+  tma_l2_bound
+       [This metric estimates how often the CPU was stalled due to L2 cache
+        accesses by loads]
+  tma_l3_bound
+       [This metric estimates how often the CPU was stalled due to loads
+        accesses to L3 cache or contended with a sibling Core]
+  tma_lcp
+       [This metric represents fraction of cycles CPU was stalled due to
+        Length Changing Prefixes (LCPs)]
+  tma_lsd
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to LSD (Loop Stream Detector) unit]
+  tma_mem_scheduler
+       [Counts the number of issue slots that were not consumed by the backend
+        due to memory reservation stalls in which a scheduler is not able to
+        accept uops]
+  tma_memory_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        memory operations -- uops for memory load or store accesses]
+  tma_microcode_sequencer
+       [This metric represents fraction of slots the CPU was retiring uops
+        fetched by the Microcode Sequencer (MS) unit]
+  tma_mite
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the MITE pipeline (the legacy decode pipeline)]
+  tma_ms
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the Microcode Sequencer (MS) unit - see
+        Microcode_Sequencer node for details]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+  tma_non_fused_branches
+       [This metric represents fraction of slots where the CPU was retiring
+        branch instructions that were not fused]
+  tma_non_mem_scheduler
+       [Counts the number of issue slots that were not consumed by the backend
+        due to IEC or FPC RAT stalls,which can be due to FIQ or IEC
+        reservation stalls in which the integer,floating point or SIMD
+        scheduler is not able to accept uops]
+  tma_nuke
+       [Counts the number of issue slots that were not consumed by the backend
+        due to a machine clear that requires the use of microcode (slow nuke)]
+  tma_other_fb
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to other common frontend stalls not categorized]
+  tma_other_light_ops
+       [This metric represents the remaining light uops fraction the CPU has
+        executed - remaining means not covered by other sibling nodes]
+  tma_other_mispredicts
+       [This metric estimates fraction of slots the CPU was stalled due to
+        other cases of misprediction (non-retired x86 branches or other types)]
+  tma_other_nukes
+       [This metric represents fraction of slots the CPU has wasted due to
+        Nukes (Machine Clears) not related to memory ordering]
+  tma_ports_utilization
+       [This metric estimates fraction of cycles the CPU performance was
+        potentially limited due to Core computation issues (non
+        divider-related)]
+  tma_predecode
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to wrong predecodes]
+  tma_register
+       [Counts the number of issue slots that were not consumed by the backend
+        due to the physical register file unable to accept an entry (marble
+        stalls)]
+  tma_reorder_buffer
+       [Counts the number of issue slots that were not consumed by the backend
+        due to the reorder buffer being full (ROB stalls)]
+  tma_serialization
+       [Counts the number of issue slots that were not consumed by the backend
+        due to scoreboards from the instruction queue (IQ),jump execution unit
+        (JEU),or microcode sequencer (MS)]
+  tma_serializing_operation
+       [This metric represents fraction of cycles the CPU issue-pipeline was
+        stalled due to serializing operations]
+  tma_store_bound
+       [This metric estimates how often CPU was stalled due to RFO store
+        memory accesses; RFO store issue a read-for-ownership request before
+        the write]
+
+TopdownL4: [Metrics for top-down breakdown at level 4]
+  tma_assists
+       [This metric estimates fraction of slots the CPU retired uops delivered
+        by the Microcode_Sequencer as a result of Assists]
+  tma_c01_wait
+       [This metric represents fraction of cycles the CPU was stalled due
+        staying in C0.1 power-performance optimized state (Faster wakeup time;
+        Smaller power savings)]
+  tma_c02_wait
+       [This metric represents fraction of cycles the CPU was stalled due
+        staying in C0.2 power-performance optimized state (Slower wakeup time;
+        Larger power savings)]
+  tma_cisc
+       [This metric estimates fraction of cycles the CPU retired uops
+        originated from CISC (complex instruction set computer) instruction]
+  tma_clears_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Machine Clears]
+  tma_code_l2_hit
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that hit in the L2 cache]
+  tma_code_l2_miss
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that miss in the L2 cache]
+  tma_code_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) ITLB was missed by instructions fetches,that later on hit in
+        second-level TLB (STLB)]
+  tma_code_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by instruction fetches,performing a hardware
+        page walk]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_data_sharing
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to data-sharing accesses]
+  tma_decoder0_alone
+       [This metric represents fraction of cycles where decoder-0 was the only
+        active decoder]
+  tma_dtlb_load
+       [This metric roughly estimates the fraction of cycles where the Data
+        TLB (DTLB) was missed by load accesses]
+  tma_dtlb_store
+       [This metric roughly estimates the fraction of cycles spent handling
+        first-level data TLB store misses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+  tma_fb_full
+       [This metric does a *rough estimation* of how often L1D Fill Buffer
+        unavailability limited additional L1D miss memory access requests to
+        proceed]
+  tma_fp_divider
+       [This metric represents fraction of cycles where the Floating-Point
+        Divider unit was active]
+  tma_fp_scalar
+       [This metric approximates arithmetic floating-point (FP) scalar uops
+        fraction the CPU has retired]
+  tma_fp_vector
+       [This metric approximates arithmetic floating-point (FP) vector uops
+        fraction the CPU has retired aggregated across all vector widths]
+  tma_int_divider
+       [This metric represents fraction of cycles where the Integer Divider
+        unit was active]
+  tma_int_vector_128b
+       [This metric represents 128-bit vector Integer ADD/SUB/SAD or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_int_vector_256b
+       [This metric represents 256-bit vector Integer ADD/SUB/SAD/MUL or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_l1_latency_dependency
+       [This metric ([SKL+] roughly; [LNL]) estimates fraction of cycles with
+        demand load accesses that hit the L1D cache]
+  tma_l2_hit_latency
+       [This metric represents fraction of cycles with demand load accesses
+        that hit the L2 cache under unloaded scenarios (possibly L2 latency
+        limited)]
+  tma_l3_hit_latency
+       [This metric estimates fraction of cycles with demand load accesses
+        that hit the L3 cache under unloaded scenarios (possibly L3 latency
+        limited)]
+  tma_lock_latency
+       [This metric represents fraction of cycles the CPU spent handling cache
+        misses due to lock operations]
+  tma_mem_bandwidth
+       [This metric estimates fraction of cycles where the core's performance
+        was likely hurt due to approaching bandwidth limits of external memory
+        - DRAM ([SPR-HBM] and/or HBM)]
+  tma_mem_latency
+       [This metric estimates fraction of cycles where the performance was
+        likely hurt due to latency from external memory - DRAM ([SPR-HBM]
+        and/or HBM)]
+  tma_memory_fence
+       [This metric represents fraction of cycles the CPU was stalled due to
+        LFENCE Instructions]
+  tma_mispredicts_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Branch Misprediction at execution stage]
+  tma_nop_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        NOP (no op) instructions]
+  tma_ports_utilized_0
+       [This metric represents fraction of cycles CPU executed no uops on any
+        execution port (Logical Processor cycles since ICL,Physical Core
+        cycles otherwise)]
+  tma_ports_utilized_1
+       [This metric represents fraction of cycles where the CPU executed total
+        of 1 uop per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+  tma_ports_utilized_2
+       [This metric represents fraction of cycles CPU executed total of 2 uops
+        per cycle on all execution ports (Logical Processor cycles since ICL,
+        Physical Core cycles otherwise)]
+  tma_ports_utilized_3m
+       [This metric represents fraction of cycles CPU executed total of 3 or
+        more uops per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+  tma_shuffles_256b
+       [This metric represents fraction of slots where the CPU was retiring
+        Shuffle operations of 256-bit vector size (FP or Integer)]
+  tma_slow_pause
+       [This metric represents fraction of cycles the CPU was stalled due to
+        PAUSE Instructions]
+  tma_split_loads
+       [This metric estimates fraction of cycles handling memory load split
+        accesses - load that cross 64-byte cache line boundary]
+  tma_split_stores
+       [This metric represents rate of split store accesses]
+  tma_sq_full
+       [This metric measures fraction of cycles where the Super Queue (SQ) was
+        full taking into account all request-types and both hardware SMT
+        threads (Logical Processors)]
+  tma_store_fwd_blk
+       [This metric roughly estimates fraction of cycles when the memory
+        subsystem had loads blocked since they could not forward data from
+        earlier (in program order) overlapping stores]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+  tma_streaming_stores
+       [This metric estimates how often CPU was stalled due to Streaming store
+        memory accesses; Streaming store optimize out a read request required
+        by RFO stores]
+  tma_unknown_branches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        new branch address clears]
+  tma_x87_use
+       [This metric serves as an approximation of legacy x87 usage]
+
+TopdownL5: [Metrics for top-down breakdown at level 5]
+  tma_alu_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution ports for ALU operations]
+  tma_avx_assists
+       [This metric estimates fraction of slots the CPU retired uops as a
+        result of handing SSE to AVX* or AVX* to SSE transition Assists]
+  tma_code_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for (instruction)
+        code accesses]
+  tma_code_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for (instruction) code
+        accesses]
+  tma_fp_assists
+       [This metric roughly estimates fraction of slots the CPU retired uops
+        as a result of handing Floating Point (FP) Assists]
+  tma_fp_vector_128b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 128-bit wide vectors]
+  tma_fp_vector_256b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 256-bit wide vectors]
+  tma_load_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port for Load operations]
+  tma_load_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) DTLB was missed by load accesses,that later on hit in
+        second-level TLB (STLB)]
+  tma_load_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by load accesses,performing a hardware page walk]
+  tma_mixing_vectors
+       [This metric estimates penalty in terms of percentage of([SKL+]
+        injected blend uops out of all Uops Issued -- the Count Domain; [ADL+]
+        cycles)]
+  tma_page_faults
+       [This metric roughly estimates fraction of slots the CPU retired uops
+        as a result of handing Page Faults]
+  tma_store_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port for Store operations]
+  tma_store_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the TLB was
+        missed by store accesses,hitting in the second-level TLB (STLB)]
+  tma_store_stlb_miss
+       [This metric estimates the fraction of cycles where the STLB was missed
+        by store accesses,performing a hardware page walk]
+
+TopdownL6: [Metrics for top-down breakdown at level 6]
+  tma_load_stlb_miss_1g
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 1 GB pages for data load accesses]
+  tma_load_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for data load
+        accesses]
+  tma_load_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for data load accesses]
+  tma_port_0
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd branch)]
+  tma_port_1
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 1 (ALU)]
+  tma_port_6
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 6 ([HSW+] Primary Branch and simple ALU)]
+  tma_store_stlb_miss_1g
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 1 GB pages for data store accesses]
+  tma_store_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for data store
+        accesses]
+  tma_store_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for data store accesses]
+
+load_store_bound: [Grouping from Top-down Microarchitecture Analysis Metrics spreadsheet]
+  tma_info_load_miss_bound_%_loadmissbound_with_l2hit
+       [Percentage of memory bound stalls where retirement is stalled due to
+        an L1 miss that hit the L2]
+  tma_info_load_miss_bound_%_loadmissbound_with_l2miss
+       [Percentage of memory bound stalls where retirement is stalled due to
+        an L1 miss that subsequently misses in the L2]
+  tma_info_load_miss_bound_%_loadmissbound_with_l3hit
+       [Percentage of memory bound stalls where retirement is stalled due to
+        an L1 miss that hit the L3]
+  tma_info_load_miss_bound_%_loadmissbound_with_l3miss
+       [Percentage of memory bound stalls where retirement is stalled due to
+        an L1 miss that subsequently misses the L3]
+  tma_info_load_store_bound_l1_bound
+       [Counts the number of cycles that the oldest load of the load buffer is
+        stalled at retirement due to a pipeline block]
+  tma_info_load_store_bound_load_bound
+       [Counts the number of cycles that the oldest load of the load buffer is
+        stalled at retirement]
+  tma_info_load_store_bound_store_bound
+       [Counts the number of cycles the core is stalled due to store buffer
+        full]
+
+lpm_br: [breakdown of retired branch instructions]
+  lpm_br_cond_insn_between_branches
+       [The number of instructions divided by the number of conditional
+        branches]
+  lpm_br_cond_mispred
+       [Retired conditional branch instructions mispredicted as a percentage
+        of all conditional branches]
+  lpm_br_cond_retired
+       [Retired conditional branch instructions]
+  lpm_br_far_insn_between_branches
+       [The number of instructions divided by the number of far branches]
+  lpm_br_far_retired
+       [Retired far control transfers per second]
+  lpm_br_taken_insn_between_branches
+       [The number of instructions divided by the number of taken branches]
+  lpm_br_taken_mispred
+       [The number of retired taken branch instructions that were mispredicted
+        as a percentage of all taken branches]
+  lpm_br_taken_retired
+       [The number of taken branches that were retired per second]
+  lpm_br_total_insn_between_branches
+       [The number of instructions divided by the number of branches]
+  lpm_br_total_insn_fe_resteers
+       [The number of resync branches per second]
+  lpm_br_total_mispred
+       [The number of branch instructions retired,of any type,that were not
+        correctly predicted as a percentage of all branch instrucions]
+  lpm_br_total_retired
+       [The number of branch instructions retired per second]
+
+lpm_br_cond:
+  lpm_br_cond_insn_between_branches
+       [The number of instructions divided by the number of conditional
+        branches]
+  lpm_br_cond_mispred
+       [Retired conditional branch instructions mispredicted as a percentage
+        of all conditional branches]
+  lpm_br_cond_retired
+       [Retired conditional branch instructions]
+
+lpm_br_cond_tkn:
+  lpm_br_cond_insn_between_branches
+       [The number of instructions divided by the number of conditional
+        branches]
+  lpm_br_cond_mispred
+       [Retired conditional branch instructions mispredicted as a percentage
+        of all conditional branches]
+  lpm_br_cond_retired
+       [Retired conditional branch instructions]
+
+lpm_br_far:
+  lpm_br_far_insn_between_branches
+       [The number of instructions divided by the number of far branches]
+  lpm_br_far_retired
+       [Retired far control transfers per second]
+
+lpm_br_taken:
+  lpm_br_taken_insn_between_branches
+       [The number of instructions divided by the number of taken branches]
+  lpm_br_taken_mispred
+       [The number of retired taken branch instructions that were mispredicted
+        as a percentage of all taken branches]
+  lpm_br_taken_retired
+       [The number of taken branches that were retired per second]
+
+lpm_br_total:
+  lpm_br_total_insn_between_branches
+       [The number of instructions divided by the number of branches]
+  lpm_br_total_insn_fe_resteers
+       [The number of resync branches per second]
+  lpm_br_total_mispred
+       [The number of branch instructions retired,of any type,that were not
+        correctly predicted as a percentage of all branch instrucions]
+  lpm_br_total_retired
+       [The number of branch instructions retired per second]
+
+lpm_cpu_power: [Running Average Power Limit (RAPL) power consumption estimates]
+  lpm_cpu_power_cores
+  lpm_cpu_power_gpu
+  lpm_cpu_power_pkg
+  lpm_cpu_power_psys
+  lpm_cpu_power_ram
+
+lpm_cs: [Number of context switches per second, instructions retired & core cycles between context switches]
+  lpm_cs_br_taken
+       [Branches taken per context switch]
+  lpm_cs_cycles
+       [Cycles per context switch]
+  lpm_cs_instr
+       [Instructions per context switch]
+  lpm_cs_l2_misses
+       [L2 misses per context switch]
+  lpm_cs_loads
+       [Loads per context switch]
+  lpm_cs_rate
+       [Context switches per second]
+  lpm_cs_stores
+       [Stores per context switch]
+
+lpm_cycles: [cycles breakdown per privilege level (users, kernel, guest)]
+  lpm_cycles_guest
+       [Hypervisor guest cycles as a percentage of all cycles]
+  lpm_cycles_kernel
+       [Kernel cycles as a percentage of all cycles]
+  lpm_cycles_total
+       [Total number of cycles]
+  lpm_cycles_user
+       [User cycles as a percentage of all cycles]
+
+lpm_fpu:
+  lpm_fpu_128_double_flops
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_128_double_of_total
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_128_double_ops
+       [128-bit packed double operations per second]
+  lpm_fpu_128_single_flops
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_128_single_of_total
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_128_single_ops
+       [128-bit packed single operations per second]
+  lpm_fpu_256_double_flops
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_256_double_of_total
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_256_double_ops
+       [128-bit packed double operations per second]
+  lpm_fpu_256_single_flops
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_256_single_of_total
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_256_single_ops
+       [128-bit packed single operations per second]
+  lpm_fpu_64_double_flops
+       [64-bit double floating point operations per second]
+  lpm_fpu_64_double_of_total
+       [64-bit double floating point operations per second]
+  lpm_fpu_64_double_ops
+       [64-bit double operations per second]
+  lpm_fpu_64_single_flops
+       [64-bit single floating point operations per second]
+  lpm_fpu_64_single_of_total
+       [64-bit single floating point operations per second]
+  lpm_fpu_64_single_ops
+       [64-bit single operations per second]
+  lpm_fpu_assists
+       [FP assists as a percentage of cycles]
+  lpm_fpu_total_flopc
+       [Floating point operations per cycle]
+  lpm_fpu_total_flops
+       [Floating point operations per second]
+
+lpm_fpu_128:
+  lpm_fpu_128_double_flops
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_128_double_of_total
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_128_double_ops
+       [128-bit packed double operations per second]
+  lpm_fpu_128_single_flops
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_128_single_of_total
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_128_single_ops
+       [128-bit packed single operations per second]
+
+lpm_fpu_128_double:
+  lpm_fpu_128_double_flops
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_128_double_of_total
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_128_double_ops
+       [128-bit packed double operations per second]
+
+lpm_fpu_128_single:
+  lpm_fpu_128_single_flops
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_128_single_of_total
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_128_single_ops
+       [128-bit packed single operations per second]
+
+lpm_fpu_256:
+  lpm_fpu_256_double_flops
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_256_double_of_total
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_256_double_ops
+       [128-bit packed double operations per second]
+  lpm_fpu_256_single_flops
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_256_single_of_total
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_256_single_ops
+       [128-bit packed single operations per second]
+
+lpm_fpu_256_double:
+  lpm_fpu_256_double_flops
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_256_double_of_total
+       [128-bit packed double floating point operations per second]
+  lpm_fpu_256_double_ops
+       [128-bit packed double operations per second]
+
+lpm_fpu_256_single:
+  lpm_fpu_256_single_flops
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_256_single_of_total
+       [128-bit packed single floating point operations per second]
+  lpm_fpu_256_single_ops
+       [128-bit packed single operations per second]
+
+lpm_fpu_64:
+  lpm_fpu_64_double_flops
+       [64-bit double floating point operations per second]
+  lpm_fpu_64_double_of_total
+       [64-bit double floating point operations per second]
+  lpm_fpu_64_double_ops
+       [64-bit double operations per second]
+  lpm_fpu_64_single_flops
+       [64-bit single floating point operations per second]
+  lpm_fpu_64_single_of_total
+       [64-bit single floating point operations per second]
+  lpm_fpu_64_single_ops
+       [64-bit single operations per second]
+
+lpm_fpu_64_double:
+  lpm_fpu_64_double_flops
+       [64-bit double floating point operations per second]
+  lpm_fpu_64_double_of_total
+       [64-bit double floating point operations per second]
+  lpm_fpu_64_double_ops
+       [64-bit double operations per second]
+
+lpm_fpu_64_single:
+  lpm_fpu_64_single_flops
+       [64-bit single floating point operations per second]
+  lpm_fpu_64_single_of_total
+       [64-bit single floating point operations per second]
+  lpm_fpu_64_single_ops
+       [64-bit single operations per second]
+
+lpm_fpu_total:
+  lpm_fpu_total_flopc
+       [Floating point operations per cycle]
+  lpm_fpu_total_flops
+       [Floating point operations per second]
+
+lpm_idle:
+  lpm_idle
+       [Percentage of total wallclock cycles where CPUs are in low power state
+        (C1 or deeper sleep state)]
+
+lpm_ilp:
+  lpm_ilp_idle
+       [Lower power cycles as a percentage of all cycles]
+  lpm_ilp_inst_ret_0
+       [Instructions retired in 0 cycles as a percentage of all cycles]
+  lpm_ilp_inst_ret_1
+       [Instructions retired in 1 cycles as a percentage of all cycles]
+  lpm_ilp_inst_ret_2
+       [Instructions retired in 2 cycles as a percentage of all cycles]
+  lpm_ilp_inst_ret_3
+       [Instructions retired in 3 cycles as a percentage of all cycles]
+  lpm_ilp_inst_ret_4
+       [Instructions retired in 4 cycles as a percentage of all cycles]
+  lpm_ilp_inst_ret_5
+       [Instructions retired in 5 or more cycles as a percentage of all cycles]
+
+lpm_l2: [L2 data cache analysis]
+  lpm_l2_code_hits
+       [L2 cache code hits]
+  lpm_l2_code_misses
+       [L2 cache code misses]
+  lpm_l2_code_requests
+       [L2 cache code requests per second]
+  lpm_l2_rd_hits
+       [L2 cache data read hits]
+  lpm_l2_rd_misses
+       [L2 cache data read misses per second]
+  lpm_l2_rd_requests
+       [L2 cache data read requests per second]
+  lpm_l2_rfo_hits
+       [L2 cache request for ownership (RFO) hits]
+  lpm_l2_rfo_misses
+       [L2 cache request for ownership (RFO) misses]
+  lpm_l2_rfo_requests
+       [L2 cache request for ownership (RFO) requests per second]
+  lpm_l2_totals_in
+       [L2 cache total in per second]
+
+lpm_l2_code:
+  lpm_l2_code_hits
+       [L2 cache code hits]
+  lpm_l2_code_misses
+       [L2 cache code misses]
+  lpm_l2_code_requests
+       [L2 cache code requests per second]
+
+lpm_l2_rd:
+  lpm_l2_rd_hits
+       [L2 cache data read hits]
+  lpm_l2_rd_misses
+       [L2 cache data read misses per second]
+  lpm_l2_rd_requests
+       [L2 cache data read requests per second]
+
+lpm_l2_rfo:
+  lpm_l2_rfo_hits
+       [L2 cache request for ownership (RFO) hits]
+  lpm_l2_rfo_misses
+       [L2 cache request for ownership (RFO) misses]
+  lpm_l2_rfo_requests
+       [L2 cache request for ownership (RFO) requests per second]
+
+lpm_l2_totals:
+  lpm_l2_totals_in
+       [L2 cache total in per second]
+
+lpm_ldst: [Breakdown of load/store instructions]
+  lpm_ldst_atomic_lds
+       [Atomic loads per second]
+  lpm_ldst_ld_hit_swpf
+       [Load hit software prefetches per second]
+  lpm_ldst_prcnt_loads
+       [Percent of all instructions that are loads]
+  lpm_ldst_prcnt_stores
+       [Percent of all instructions that are stores]
+  lpm_ldst_ret_lds_1
+       [Retired loads in 1 cycle]
+  lpm_ldst_ret_lds_2
+       [Retired loads in 2 cycles]
+  lpm_ldst_ret_lds_3
+       [Retired loads in 3 or more cycles]
+  lpm_ldst_ret_sts_1
+       [Retired stores in 1 cycle]
+  lpm_ldst_ret_sts_2
+       [Retired stores in 2 cycles]
+  lpm_ldst_ret_sts_3
+       [Retired stores in 3 more cycles]
+  lpm_ldst_total_loads
+       [Load/store instructions total loads]
+  lpm_ldst_total_stores
+       [Load/store instructions total stores]
+
+lpm_ldst_prcnt:
+  lpm_ldst_prcnt_loads
+       [Percent of all instructions that are loads]
+  lpm_ldst_prcnt_stores
+       [Percent of all instructions that are stores]
+
+lpm_ldst_ret_lds:
+  lpm_ldst_ret_lds_1
+       [Retired loads in 1 cycle]
+  lpm_ldst_ret_lds_2
+       [Retired loads in 2 cycles]
+  lpm_ldst_ret_lds_3
+       [Retired loads in 3 or more cycles]
+
+lpm_ldst_ret_sts:
+  lpm_ldst_ret_sts_1
+       [Retired stores in 1 cycle]
+  lpm_ldst_ret_sts_2
+       [Retired stores in 2 cycles]
+  lpm_ldst_ret_sts_3
+       [Retired stores in 3 more cycles]
+
+lpm_ldst_total:
+  lpm_ldst_total_loads
+       [Load/store instructions total loads]
+  lpm_ldst_total_stores
+       [Load/store instructions total stores]
+
+lpm_mlp:
+  lpm_mlp
+       [Miss level parallelism - number of outstanding load misses per cycle
+        (higher is better)]
+
+lpm_ports: [functional unit (port) utilization -- fraction of cycles each port is utilized (higher is better)]
+  lpm_port_0
+       [port_0 utilization (higher is better)]
+  lpm_port_1
+       [port_1 utilization (higher is better)]
+  lpm_port_2_3_10
+       [port_2_3_10 utilization (higher is better)]
+  lpm_port_4_9
+       [port_4_9 utilization (higher is better)]
+  lpm_port_5_11
+       [port_5_11 utilization (higher is better)]
+  lpm_port_6
+       [port_6 utilization (higher is better)]
+  lpm_port_7_8
+       [port_7_8 utilization (higher is better)]
+
+lpm_swpf: [Software prefetch instruction breakdown]
+  lpm_swpf_bkdwn_nta_per_swpf
+       [Software prefetch NTA instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_nta_rate
+       [Software prefetch NTA instructions per second]
+  lpm_swpf_bkdwn_t0_per_swpf
+       [Software prefetch T0 instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_t0_rate
+       [Software prefetch T0 instructions per second]
+  lpm_swpf_bkdwn_t1_t2_per_swpf
+       [Software prefetch T1 or T2 instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_t1_t2_rate
+       [Software prefetch T1 or T2 instructions per second]
+  lpm_swpf_bkdwn_w_per_swpf
+       [Software prefetch W instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_w_rate
+       [Software prefetch W instructions per second]
+  lpm_swpf_totals_exec
+       [Software prefetch instructions per second]
+  lpm_swpf_totals_insn_per_pf
+       [Average number of instructions between software prefetches]
+  lpm_swpf_totals_loads_per_pf
+       [Average number of loads between software prefetches]
+
+lpm_swpf_bkdwn:
+  lpm_swpf_bkdwn_nta_per_swpf
+       [Software prefetch NTA instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_nta_rate
+       [Software prefetch NTA instructions per second]
+  lpm_swpf_bkdwn_t0_per_swpf
+       [Software prefetch T0 instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_t0_rate
+       [Software prefetch T0 instructions per second]
+  lpm_swpf_bkdwn_t1_t2_per_swpf
+       [Software prefetch T1 or T2 instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_t1_t2_rate
+       [Software prefetch T1 or T2 instructions per second]
+  lpm_swpf_bkdwn_w_per_swpf
+       [Software prefetch W instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_w_rate
+       [Software prefetch W instructions per second]
+
+lpm_swpf_bkdwn_nta:
+  lpm_swpf_bkdwn_nta_per_swpf
+       [Software prefetch NTA instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_nta_rate
+       [Software prefetch NTA instructions per second]
+
+lpm_swpf_bkdwn_t0:
+  lpm_swpf_bkdwn_t0_per_swpf
+       [Software prefetch T0 instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_t0_rate
+       [Software prefetch T0 instructions per second]
+
+lpm_swpf_bkdwn_t1_t2:
+  lpm_swpf_bkdwn_t1_t2_per_swpf
+       [Software prefetch T1 or T2 instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_t1_t2_rate
+       [Software prefetch T1 or T2 instructions per second]
+
+lpm_swpf_bkdwn_w:
+  lpm_swpf_bkdwn_w_per_swpf
+       [Software prefetch W instructions as a percent of all prefetch
+        instructions]
+  lpm_swpf_bkdwn_w_rate
+       [Software prefetch W instructions per second]
+
+lpm_swpf_totals:
+  lpm_swpf_totals_exec
+       [Software prefetch instructions per second]
+  lpm_swpf_totals_insn_per_pf
+       [Average number of instructions between software prefetches]
+  lpm_swpf_totals_loads_per_pf
+       [Average number of loads between software prefetches]
+
+smi: [System Management Interrupt metrics]
+  smi_cycles
+       [Percentage of cycles spent in System Management Interrupts]
+  smi_num
+       [Number of SMI interrupts]
+
+tma_L1_group: [Metrics for top-down breakdown at level 1]
+  tma_backend_bound
+       [This category represents fraction of slots where no uops are being
+        delivered due to a lack of required resources for accepting new uops
+        in the Backend]
+  tma_bad_speculation
+       [This category represents fraction of slots wasted due to incorrect
+        speculations]
+  tma_frontend_bound
+       [This category represents fraction of slots where the processor's
+        Frontend undersupplies its Backend]
+  tma_info_core_coreipc
+       [Instructions Per Cycle across hyper-threads (per physical core)]
+  tma_info_inst_mix_instructions
+       [Total number of retired Instructions]
+  tma_info_thread_slots
+       [Total issue-pipeline slots (per-Physical Core till ICL; per-Logical
+        Processor ICL onward)]
+  tma_info_thread_slots_utilization
+       [Fraction of Physical Core issue-slots utilized by this Logical
+        Processor]
+  tma_retiring
+       [This category represents fraction of slots utilized by useful work
+        i.e. issued uops that eventually get retired]
+
+tma_L2_group: [Metrics for top-down breakdown at level 2]
+  tma_branch_mispredicts
+       [This metric represents fraction of slots the CPU has wasted due to
+        Branch Misprediction]
+  tma_core_bound
+       [This metric represents fraction of slots where Core non-memory issues
+        were of a bottleneck]
+  tma_fetch_bandwidth
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend bandwidth issues]
+  tma_fetch_latency
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend latency issues]
+  tma_heavy_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        heavy-weight operations -- instructions that require two or more uops
+        or micro-coded sequences]
+  tma_ifetch_bandwidth
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to frontend bandwidth restrictions due to decode,
+        predecode,cisc,and other limitations]
+  tma_ifetch_latency
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to frontend latency restrictions due to icache misses,
+        itlb misses,branch detection,and resteer limitations]
+  tma_light_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        light-weight operations -- instructions that require no more than one
+        uop (micro-operation)]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+  tma_memory_bound
+       [This metric represents fraction of slots the Memory subsystem within
+        the Backend was a bottleneck]
+  tma_resource_bound
+       [Counts the number of cycles the core is stalled due to a resource
+        limitation]
+
+tma_L3_group: [Metrics for top-down breakdown at level 3]
+  tma_allocation_restriction
+       [Counts the number of issue slots that were not consumed by the backend
+        due to certain allocation restrictions]
+  tma_branch_detect
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to BACLEARS,which occurs when the Branch Target Buffer
+        (BTB) prediction or lack thereof,was corrected by a later branch
+        predictor in the frontend]
+  tma_branch_resteer
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to BTCLEARS,which occurs when the Branch Target Buffer
+        (BTB) predicts a taken branch]
+  tma_branch_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers]
+  tma_cisc
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to the microcode sequencer (MS)]
+  tma_decode
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to decode stalls]
+  tma_divider
+       [This metric represents fraction of cycles where the Divider unit was
+        active]
+  tma_dram_bound
+       [This metric estimates how often the CPU was stalled on accesses to
+        external memory (DRAM) by loads]
+  tma_dsb
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to DSB (decoded uop cache) fetch pipeline]
+  tma_dsb_switches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        switches from DSB to MITE pipelines]
+  tma_fast_nuke
+       [Counts the number of issue slots that were not consumed by the backend
+        due to a machine clear that does not require the use of microcode,
+        classified as a fast nuke,due to memory ordering,memory disambiguation
+        and memory renaming]
+  tma_few_uops_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        instructions that that are decoder into two or more uops]
+  tma_fp_arith
+       [This metric represents overall arithmetic floating-point (FP)
+        operations fraction the CPU has executed (retired)]
+  tma_fused_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        fused instructions -- where one uop can represent multiple contiguous
+        instructions]
+  tma_icache_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        instruction cache misses]
+  tma_int_operations
+       [This metric represents overall Integer (Int) select operations
+        fraction the CPU has executed (retired)]
+  tma_itlb_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Instruction TLB (ITLB) misses]
+  tma_l1_bound
+       [This metric estimates how often the CPU was stalled without loads
+        missing the L1 Data (L1D) cache]
+  tma_l2_bound
+       [This metric estimates how often the CPU was stalled due to L2 cache
+        accesses by loads]
+  tma_l3_bound
+       [This metric estimates how often the CPU was stalled due to loads
+        accesses to L3 cache or contended with a sibling Core]
+  tma_lcp
+       [This metric represents fraction of cycles CPU was stalled due to
+        Length Changing Prefixes (LCPs)]
+  tma_lsd
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to LSD (Loop Stream Detector) unit]
+  tma_mem_scheduler
+       [Counts the number of issue slots that were not consumed by the backend
+        due to memory reservation stalls in which a scheduler is not able to
+        accept uops]
+  tma_memory_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        memory operations -- uops for memory load or store accesses]
+  tma_microcode_sequencer
+       [This metric represents fraction of slots the CPU was retiring uops
+        fetched by the Microcode Sequencer (MS) unit]
+  tma_mite
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the MITE pipeline (the legacy decode pipeline)]
+  tma_ms
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the Microcode Sequencer (MS) unit - see
+        Microcode_Sequencer node for details]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+  tma_non_fused_branches
+       [This metric represents fraction of slots where the CPU was retiring
+        branch instructions that were not fused]
+  tma_non_mem_scheduler
+       [Counts the number of issue slots that were not consumed by the backend
+        due to IEC or FPC RAT stalls,which can be due to FIQ or IEC
+        reservation stalls in which the integer,floating point or SIMD
+        scheduler is not able to accept uops]
+  tma_nuke
+       [Counts the number of issue slots that were not consumed by the backend
+        due to a machine clear that requires the use of microcode (slow nuke)]
+  tma_other_fb
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to other common frontend stalls not categorized]
+  tma_other_light_ops
+       [This metric represents the remaining light uops fraction the CPU has
+        executed - remaining means not covered by other sibling nodes]
+  tma_other_mispredicts
+       [This metric estimates fraction of slots the CPU was stalled due to
+        other cases of misprediction (non-retired x86 branches or other types)]
+  tma_other_nukes
+       [This metric represents fraction of slots the CPU has wasted due to
+        Nukes (Machine Clears) not related to memory ordering]
+  tma_ports_utilization
+       [This metric estimates fraction of cycles the CPU performance was
+        potentially limited due to Core computation issues (non
+        divider-related)]
+  tma_predecode
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to wrong predecodes]
+  tma_register
+       [Counts the number of issue slots that were not consumed by the backend
+        due to the physical register file unable to accept an entry (marble
+        stalls)]
+  tma_reorder_buffer
+       [Counts the number of issue slots that were not consumed by the backend
+        due to the reorder buffer being full (ROB stalls)]
+  tma_serialization
+       [Counts the number of issue slots that were not consumed by the backend
+        due to scoreboards from the instruction queue (IQ),jump execution unit
+        (JEU),or microcode sequencer (MS)]
+  tma_serializing_operation
+       [This metric represents fraction of cycles the CPU issue-pipeline was
+        stalled due to serializing operations]
+  tma_store_bound
+       [This metric estimates how often CPU was stalled due to RFO store
+        memory accesses; RFO store issue a read-for-ownership request before
+        the write]
+
+tma_L4_group: [Metrics for top-down breakdown at level 4]
+  tma_assists
+       [This metric estimates fraction of slots the CPU retired uops delivered
+        by the Microcode_Sequencer as a result of Assists]
+  tma_c01_wait
+       [This metric represents fraction of cycles the CPU was stalled due
+        staying in C0.1 power-performance optimized state (Faster wakeup time;
+        Smaller power savings)]
+  tma_c02_wait
+       [This metric represents fraction of cycles the CPU was stalled due
+        staying in C0.2 power-performance optimized state (Slower wakeup time;
+        Larger power savings)]
+  tma_cisc
+       [This metric estimates fraction of cycles the CPU retired uops
+        originated from CISC (complex instruction set computer) instruction]
+  tma_clears_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Machine Clears]
+  tma_code_l2_hit
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that hit in the L2 cache]
+  tma_code_l2_miss
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that miss in the L2 cache]
+  tma_code_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) ITLB was missed by instructions fetches,that later on hit in
+        second-level TLB (STLB)]
+  tma_code_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by instruction fetches,performing a hardware
+        page walk]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_data_sharing
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to data-sharing accesses]
+  tma_decoder0_alone
+       [This metric represents fraction of cycles where decoder-0 was the only
+        active decoder]
+  tma_dtlb_load
+       [This metric roughly estimates the fraction of cycles where the Data
+        TLB (DTLB) was missed by load accesses]
+  tma_dtlb_store
+       [This metric roughly estimates the fraction of cycles spent handling
+        first-level data TLB store misses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+  tma_fb_full
+       [This metric does a *rough estimation* of how often L1D Fill Buffer
+        unavailability limited additional L1D miss memory access requests to
+        proceed]
+  tma_fp_divider
+       [This metric represents fraction of cycles where the Floating-Point
+        Divider unit was active]
+  tma_fp_scalar
+       [This metric approximates arithmetic floating-point (FP) scalar uops
+        fraction the CPU has retired]
+  tma_fp_vector
+       [This metric approximates arithmetic floating-point (FP) vector uops
+        fraction the CPU has retired aggregated across all vector widths]
+  tma_int_divider
+       [This metric represents fraction of cycles where the Integer Divider
+        unit was active]
+  tma_int_vector_128b
+       [This metric represents 128-bit vector Integer ADD/SUB/SAD or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_int_vector_256b
+       [This metric represents 256-bit vector Integer ADD/SUB/SAD/MUL or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_l1_latency_dependency
+       [This metric ([SKL+] roughly; [LNL]) estimates fraction of cycles with
+        demand load accesses that hit the L1D cache]
+  tma_l2_hit_latency
+       [This metric represents fraction of cycles with demand load accesses
+        that hit the L2 cache under unloaded scenarios (possibly L2 latency
+        limited)]
+  tma_l3_hit_latency
+       [This metric estimates fraction of cycles with demand load accesses
+        that hit the L3 cache under unloaded scenarios (possibly L3 latency
+        limited)]
+  tma_lock_latency
+       [This metric represents fraction of cycles the CPU spent handling cache
+        misses due to lock operations]
+  tma_mem_bandwidth
+       [This metric estimates fraction of cycles where the core's performance
+        was likely hurt due to approaching bandwidth limits of external memory
+        - DRAM ([SPR-HBM] and/or HBM)]
+  tma_mem_latency
+       [This metric estimates fraction of cycles where the performance was
+        likely hurt due to latency from external memory - DRAM ([SPR-HBM]
+        and/or HBM)]
+  tma_memory_fence
+       [This metric represents fraction of cycles the CPU was stalled due to
+        LFENCE Instructions]
+  tma_mispredicts_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Branch Misprediction at execution stage]
+  tma_nop_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        NOP (no op) instructions]
+  tma_ports_utilized_0
+       [This metric represents fraction of cycles CPU executed no uops on any
+        execution port (Logical Processor cycles since ICL,Physical Core
+        cycles otherwise)]
+  tma_ports_utilized_1
+       [This metric represents fraction of cycles where the CPU executed total
+        of 1 uop per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+  tma_ports_utilized_2
+       [This metric represents fraction of cycles CPU executed total of 2 uops
+        per cycle on all execution ports (Logical Processor cycles since ICL,
+        Physical Core cycles otherwise)]
+  tma_ports_utilized_3m
+       [This metric represents fraction of cycles CPU executed total of 3 or
+        more uops per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+  tma_shuffles_256b
+       [This metric represents fraction of slots where the CPU was retiring
+        Shuffle operations of 256-bit vector size (FP or Integer)]
+  tma_slow_pause
+       [This metric represents fraction of cycles the CPU was stalled due to
+        PAUSE Instructions]
+  tma_split_loads
+       [This metric estimates fraction of cycles handling memory load split
+        accesses - load that cross 64-byte cache line boundary]
+  tma_split_stores
+       [This metric represents rate of split store accesses]
+  tma_sq_full
+       [This metric measures fraction of cycles where the Super Queue (SQ) was
+        full taking into account all request-types and both hardware SMT
+        threads (Logical Processors)]
+  tma_store_fwd_blk
+       [This metric roughly estimates fraction of cycles when the memory
+        subsystem had loads blocked since they could not forward data from
+        earlier (in program order) overlapping stores]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+  tma_streaming_stores
+       [This metric estimates how often CPU was stalled due to Streaming store
+        memory accesses; Streaming store optimize out a read request required
+        by RFO stores]
+  tma_unknown_branches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        new branch address clears]
+  tma_x87_use
+       [This metric serves as an approximation of legacy x87 usage]
+
+tma_L5_group: [Metrics for top-down breakdown at level 5]
+  tma_alu_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution ports for ALU operations]
+  tma_avx_assists
+       [This metric estimates fraction of slots the CPU retired uops as a
+        result of handing SSE to AVX* or AVX* to SSE transition Assists]
+  tma_code_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for (instruction)
+        code accesses]
+  tma_code_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for (instruction) code
+        accesses]
+  tma_fp_assists
+       [This metric roughly estimates fraction of slots the CPU retired uops
+        as a result of handing Floating Point (FP) Assists]
+  tma_fp_vector_128b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 128-bit wide vectors]
+  tma_fp_vector_256b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 256-bit wide vectors]
+  tma_load_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port for Load operations]
+  tma_load_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) DTLB was missed by load accesses,that later on hit in
+        second-level TLB (STLB)]
+  tma_load_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by load accesses,performing a hardware page walk]
+  tma_mixing_vectors
+       [This metric estimates penalty in terms of percentage of([SKL+]
+        injected blend uops out of all Uops Issued -- the Count Domain; [ADL+]
+        cycles)]
+  tma_page_faults
+       [This metric roughly estimates fraction of slots the CPU retired uops
+        as a result of handing Page Faults]
+  tma_store_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port for Store operations]
+  tma_store_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the TLB was
+        missed by store accesses,hitting in the second-level TLB (STLB)]
+  tma_store_stlb_miss
+       [This metric estimates the fraction of cycles where the STLB was missed
+        by store accesses,performing a hardware page walk]
+
+tma_L6_group: [Metrics for top-down breakdown at level 6]
+  tma_load_stlb_miss_1g
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 1 GB pages for data load accesses]
+  tma_load_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for data load
+        accesses]
+  tma_load_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for data load accesses]
+  tma_port_0
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd branch)]
+  tma_port_1
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 1 (ALU)]
+  tma_port_6
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 6 ([HSW+] Primary Branch and simple ALU)]
+  tma_store_stlb_miss_1g
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 1 GB pages for data store accesses]
+  tma_store_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for data store
+        accesses]
+  tma_store_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for data store accesses]
+
+tma_alu_op_utilization_group: [Metrics contributing to tma_alu_op_utilization category]
+  tma_port_0
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd branch)]
+  tma_port_1
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 1 (ALU)]
+  tma_port_6
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 6 ([HSW+] Primary Branch and simple ALU)]
+
+tma_assists_group: [Metrics contributing to tma_assists category]
+  tma_avx_assists
+       [This metric estimates fraction of slots the CPU retired uops as a
+        result of handing SSE to AVX* or AVX* to SSE transition Assists]
+  tma_fp_assists
+       [This metric roughly estimates fraction of slots the CPU retired uops
+        as a result of handing Floating Point (FP) Assists]
+  tma_page_faults
+       [This metric roughly estimates fraction of slots the CPU retired uops
+        as a result of handing Page Faults]
+
+tma_backend_bound_group: [Metrics contributing to tma_backend_bound category]
+  tma_core_bound
+       [This metric represents fraction of slots where Core non-memory issues
+        were of a bottleneck]
+  tma_memory_bound
+       [This metric represents fraction of slots the Memory subsystem within
+        the Backend was a bottleneck]
+  tma_resource_bound
+       [Counts the number of cycles the core is stalled due to a resource
+        limitation]
+
+tma_bad_speculation_group: [Metrics contributing to tma_bad_speculation category]
+  tma_branch_mispredicts
+       [This metric represents fraction of slots the CPU has wasted due to
+        Branch Misprediction]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+
+tma_branch_mispredicts_group: [Metrics contributing to tma_branch_mispredicts category]
+  tma_other_mispredicts
+       [This metric estimates fraction of slots the CPU was stalled due to
+        other cases of misprediction (non-retired x86 branches or other types)]
+
+tma_branch_resteers_group: [Metrics contributing to tma_branch_resteers category]
+  tma_clears_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Machine Clears]
+  tma_mispredicts_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Branch Misprediction at execution stage]
+  tma_unknown_branches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        new branch address clears]
+
+tma_code_stlb_miss_group: [Metrics contributing to tma_code_stlb_miss category]
+  tma_code_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for (instruction)
+        code accesses]
+  tma_code_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for (instruction) code
+        accesses]
+
+tma_core_bound_group: [Metrics contributing to tma_core_bound category]
+  tma_allocation_restriction
+       [Counts the number of issue slots that were not consumed by the backend
+        due to certain allocation restrictions]
+  tma_divider
+       [This metric represents fraction of cycles where the Divider unit was
+        active]
+  tma_ports_utilization
+       [This metric estimates fraction of cycles the CPU performance was
+        potentially limited due to Core computation issues (non
+        divider-related)]
+  tma_serializing_operation
+       [This metric represents fraction of cycles the CPU issue-pipeline was
+        stalled due to serializing operations]
+
+tma_divider_group: [Metrics contributing to tma_divider category]
+  tma_fp_divider
+       [This metric represents fraction of cycles where the Floating-Point
+        Divider unit was active]
+  tma_int_divider
+       [This metric represents fraction of cycles where the Integer Divider
+        unit was active]
+
+tma_dram_bound_group: [Metrics contributing to tma_dram_bound category]
+  tma_mem_bandwidth
+       [This metric estimates fraction of cycles where the core's performance
+        was likely hurt due to approaching bandwidth limits of external memory
+        - DRAM ([SPR-HBM] and/or HBM)]
+  tma_mem_latency
+       [This metric estimates fraction of cycles where the performance was
+        likely hurt due to latency from external memory - DRAM ([SPR-HBM]
+        and/or HBM)]
+
+tma_dtlb_load_group: [Metrics contributing to tma_dtlb_load category]
+  tma_load_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) DTLB was missed by load accesses,that later on hit in
+        second-level TLB (STLB)]
+  tma_load_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by load accesses,performing a hardware page walk]
+
+tma_dtlb_store_group: [Metrics contributing to tma_dtlb_store category]
+  tma_store_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the TLB was
+        missed by store accesses,hitting in the second-level TLB (STLB)]
+  tma_store_stlb_miss
+       [This metric estimates the fraction of cycles where the STLB was missed
+        by store accesses,performing a hardware page walk]
+
+tma_fetch_bandwidth_group: [Metrics contributing to tma_fetch_bandwidth category]
+  tma_dsb
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to DSB (decoded uop cache) fetch pipeline]
+  tma_lsd
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to LSD (Loop Stream Detector) unit]
+  tma_mite
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the MITE pipeline (the legacy decode pipeline)]
+  tma_ms
+       [This metric represents Core fraction of cycles in which CPU was likely
+        limited due to the Microcode Sequencer (MS) unit - see
+        Microcode_Sequencer node for details]
+
+tma_fetch_latency_group: [Metrics contributing to tma_fetch_latency category]
+  tma_branch_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers]
+  tma_dsb_switches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        switches from DSB to MITE pipelines]
+  tma_icache_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        instruction cache misses]
+  tma_itlb_misses
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Instruction TLB (ITLB) misses]
+  tma_lcp
+       [This metric represents fraction of cycles CPU was stalled due to
+        Length Changing Prefixes (LCPs)]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+
+tma_fp_arith_group: [Metrics contributing to tma_fp_arith category]
+  tma_fp_scalar
+       [This metric approximates arithmetic floating-point (FP) scalar uops
+        fraction the CPU has retired]
+  tma_fp_vector
+       [This metric approximates arithmetic floating-point (FP) vector uops
+        fraction the CPU has retired aggregated across all vector widths]
+  tma_x87_use
+       [This metric serves as an approximation of legacy x87 usage]
+
+tma_fp_vector_group: [Metrics contributing to tma_fp_vector category]
+  tma_fp_vector_128b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 128-bit wide vectors]
+  tma_fp_vector_256b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 256-bit wide vectors]
+
+tma_frontend_bound_group: [Metrics contributing to tma_frontend_bound category]
+  tma_fetch_bandwidth
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend bandwidth issues]
+  tma_fetch_latency
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend latency issues]
+  tma_ifetch_bandwidth
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to frontend bandwidth restrictions due to decode,
+        predecode,cisc,and other limitations]
+  tma_ifetch_latency
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to frontend latency restrictions due to icache misses,
+        itlb misses,branch detection,and resteer limitations]
+
+tma_heavy_operations_group: [Metrics contributing to tma_heavy_operations category]
+  tma_few_uops_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        instructions that that are decoder into two or more uops]
+  tma_microcode_sequencer
+       [This metric represents fraction of slots the CPU was retiring uops
+        fetched by the Microcode Sequencer (MS) unit]
+
+tma_icache_misses_group: [Metrics contributing to tma_icache_misses category]
+  tma_code_l2_hit
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that hit in the L2 cache]
+  tma_code_l2_miss
+       [This metric estimates fraction of cycles the CPU was stalled due to
+        instruction cache misses that miss in the L2 cache]
+
+tma_ifetch_bandwidth_group: [Metrics contributing to tma_ifetch_bandwidth category]
+  tma_cisc
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to the microcode sequencer (MS)]
+  tma_decode
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to decode stalls]
+  tma_other_fb
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to other common frontend stalls not categorized]
+  tma_predecode
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to wrong predecodes]
+
+tma_ifetch_latency_group: [Metrics contributing to tma_ifetch_latency category]
+  tma_branch_detect
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to BACLEARS,which occurs when the Branch Target Buffer
+        (BTB) prediction or lack thereof,was corrected by a later branch
+        predictor in the frontend]
+  tma_branch_resteer
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to BTCLEARS,which occurs when the Branch Target Buffer
+        (BTB) predicts a taken branch]
+  tma_icache_misses
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to instruction cache misses]
+  tma_itlb_misses
+       [Counts the number of issue slots that were not delivered by the
+        frontend due to Instruction Table Lookaside Buffer (ITLB) misses]
+
+tma_info_bottleneck_%_dtlb_miss_bound_cycles:
+  tma_info_bottleneck_%_dtlb_miss_bound_cycles
+       [Percentage of time that retirement is stalled due to a first level
+        data TLB miss]
+
+tma_info_br_inst_mix_ipbranch:
+  tma_info_br_inst_mix_ipbranch
+       [Instructions per Branch (lower number means higher occurrence rate)]
+
+tma_info_br_inst_mix_ipcall:
+  tma_info_br_inst_mix_ipcall
+       [Instruction per (near) call (lower number means higher occurrence
+        rate)]
+
+tma_info_br_inst_mix_ipfarbranch:
+  tma_info_br_inst_mix_ipfarbranch
+       [Instructions per Far Branch ( Far Branches apply upon transition from
+        application to operating system,handling interrupts,exceptions) [lower
+        number means higher occurrence rate]]
+
+tma_info_br_inst_mix_ipmisp_cond_ntaken:
+  tma_info_br_inst_mix_ipmisp_cond_ntaken
+       [Instructions per retired conditional Branch Misprediction where the
+        branch was not taken]
+
+tma_info_br_inst_mix_ipmisp_cond_taken:
+  tma_info_br_inst_mix_ipmisp_cond_taken
+       [Instructions per retired conditional Branch Misprediction where the
+        branch was taken]
+
+tma_info_br_inst_mix_ipmisp_indirect:
+  tma_info_br_inst_mix_ipmisp_indirect
+       [Instructions per retired indirect call or jump Branch Misprediction]
+
+tma_info_br_inst_mix_ipmisp_ret:
+  tma_info_br_inst_mix_ipmisp_ret
+       [Instructions per retired return Branch Misprediction]
+
+tma_info_br_inst_mix_ipmispredict:
+  tma_info_br_inst_mix_ipmispredict
+       [Instructions per retired Branch Misprediction]
+
+tma_info_br_mispredict_bound_branch_mispredict_ratio:
+  tma_info_br_mispredict_bound_branch_mispredict_ratio
+       [Ratio of all branches which mispredict]
+
+tma_info_br_mispredict_bound_branch_mispredict_to_unknown_branch_ratio:
+  tma_info_br_mispredict_bound_branch_mispredict_to_unknown_branch_ratio
+       [Ratio between Mispredicted branches and unknown branches]
+
+tma_info_buffer_stalls_%_load_buffer_stall_cycles:
+  tma_info_buffer_stalls_%_load_buffer_stall_cycles
+       [Percentage of time that allocation is stalled due to load buffer full]
+
+tma_info_buffer_stalls_%_mem_rsv_stall_cycles:
+  tma_info_buffer_stalls_%_mem_rsv_stall_cycles
+       [Percentage of time that allocation is stalled due to memory
+        reservation stations full]
+
+tma_info_buffer_stalls_%_store_buffer_stall_cycles:
+  tma_info_buffer_stalls_%_store_buffer_stall_cycles
+       [Percentage of time that allocation is stalled due to store buffer full]
+
+tma_info_core_cpi:
+  tma_info_core_cpi
+       [Cycles Per Instruction]
+
+tma_info_core_ipc:
+  tma_info_core_ipc
+       [Instructions Per Cycle]
+
+tma_info_core_upi:
+  tma_info_core_upi
+       [Uops Per Instruction]
+
+tma_info_ifetch_miss_bound_%_ifetchmissbound_with_l2hit:
+  tma_info_ifetch_miss_bound_%_ifetchmissbound_with_l2hit
+       [Percentage of ifetch miss bound stalls,where the ifetch miss hits in
+        the L2]
+
+tma_info_ifetch_miss_bound_%_ifetchmissbound_with_l2miss:
+  tma_info_ifetch_miss_bound_%_ifetchmissbound_with_l2miss
+       [Percentage of ifetch miss bound stalls,where the ifetch miss doesn't
+        hit in the L2]
+
+tma_info_ifetch_miss_bound_%_ifetchmissbound_with_l3hit:
+  tma_info_ifetch_miss_bound_%_ifetchmissbound_with_l3hit
+       [Percentage of ifetch miss bound stalls,where the ifetch miss hits in
+        the L3]
+
+tma_info_ifetch_miss_bound_%_ifetchmissbound_with_l3miss:
+  tma_info_ifetch_miss_bound_%_ifetchmissbound_with_l3miss
+       [Percentage of ifetch miss bound stalls,where the ifetch miss
+        subsequently misses in the L3]
+
+tma_info_machine_clear_bound_machine_clears_disamb_pki:
+  tma_info_machine_clear_bound_machine_clears_disamb_pki
+       [Counts the number of machine clears relative to thousands of
+        instructions retired,due to memory disambiguation]
+
+tma_info_machine_clear_bound_machine_clears_fp_assist_pki:
+  tma_info_machine_clear_bound_machine_clears_fp_assist_pki
+       [Counts the number of machine clears relative to thousands of
+        instructions retired,due to floating point assists]
+
+tma_info_machine_clear_bound_machine_clears_monuke_pki:
+  tma_info_machine_clear_bound_machine_clears_monuke_pki
+       [Counts the number of machine clears relative to thousands of
+        instructions retired,due to memory ordering]
+
+tma_info_machine_clear_bound_machine_clears_mrn_pki:
+  tma_info_machine_clear_bound_machine_clears_mrn_pki
+       [Counts the number of machine clears relative to thousands of
+        instructions retired,due to memory renaming]
+
+tma_info_machine_clear_bound_machine_clears_page_fault_pki:
+  tma_info_machine_clear_bound_machine_clears_page_fault_pki
+       [Counts the number of machine clears relative to thousands of
+        instructions retired,due to page faults]
+
+tma_info_machine_clear_bound_machine_clears_smc_pki:
+  tma_info_machine_clear_bound_machine_clears_smc_pki
+       [Counts the number of machine clears relative to thousands of
+        instructions retired,due to self-modifying code]
+
+tma_info_mem_exec_blocks_%_loads_with_adressaliasing:
+  tma_info_mem_exec_blocks_%_loads_with_adressaliasing
+       [Percentage of total non-speculative loads with an address aliasing
+        block]
+
+tma_info_mem_exec_blocks_%_loads_with_storefwdblk:
+  tma_info_mem_exec_blocks_%_loads_with_storefwdblk
+       [Percentage of total non-speculative loads with a store forward or
+        unknown store address block]
+
+tma_info_mem_exec_bound_%_loadhead_with_l1miss:
+  tma_info_mem_exec_bound_%_loadhead_with_l1miss
+       [Percentage of Memory Execution Bound due to a first level data cache
+        miss]
+
+tma_info_mem_exec_bound_%_loadhead_with_otherpipelineblks:
+  tma_info_mem_exec_bound_%_loadhead_with_otherpipelineblks
+       [Percentage of Memory Execution Bound due to other block cases,such as
+        pipeline conflicts,fences,etc]
+
+tma_info_mem_exec_bound_%_loadhead_with_pagewalk:
+  tma_info_mem_exec_bound_%_loadhead_with_pagewalk
+       [Percentage of Memory Execution Bound due to a pagewalk]
+
+tma_info_mem_exec_bound_%_loadhead_with_stlbhit:
+  tma_info_mem_exec_bound_%_loadhead_with_stlbhit
+       [Percentage of Memory Execution Bound due to a second level TLB miss]
+
+tma_info_mem_exec_bound_%_loadhead_with_storefwding:
+  tma_info_mem_exec_bound_%_loadhead_with_storefwding
+       [Percentage of Memory Execution Bound due to a store forward address
+        match]
+
+tma_info_mem_mix_ipload:
+  tma_info_mem_mix_ipload
+       [Instructions per Load]
+
+tma_info_mem_mix_ipstore:
+  tma_info_mem_mix_ipstore
+       [Instructions per Store]
+
+tma_info_mem_mix_load_locks_ratio:
+  tma_info_mem_mix_load_locks_ratio
+       [Percentage of total non-speculative loads that perform one or more
+        locks]
+
+tma_info_mem_mix_load_splits_ratio:
+  tma_info_mem_mix_load_splits_ratio
+       [Percentage of total non-speculative loads that are splits]
+
+tma_info_mem_mix_memload_ratio:
+  tma_info_mem_mix_memload_ratio
+       [Ratio of mem load uops to all uops]
+
+tma_info_serialization_%_tpause_cycles:
+  tma_info_serialization_%_tpause_cycles
+       [Percentage of time that the core is stalled due to a TPAUSE or UMWAIT
+        instruction]
+
+tma_info_system_cpu_utilization:
+  tma_info_system_cpu_utilization
+       [Average CPU Utilization]
+
+tma_info_system_mux:
+  tma_info_system_mux
+       [PerfMon Event Multiplexing accuracy indicator]
+
+tma_info_uop_mix_fpdiv_uop_ratio:
+  tma_info_uop_mix_fpdiv_uop_ratio
+       [Percentage of all uops which are FPDiv uops]
+
+tma_info_uop_mix_idiv_uop_ratio:
+  tma_info_uop_mix_idiv_uop_ratio
+       [Percentage of all uops which are IDiv uops]
+
+tma_info_uop_mix_microcode_uop_ratio:
+  tma_info_uop_mix_microcode_uop_ratio
+       [Percentage of all uops which are microcode ops]
+
+tma_info_uop_mix_x87_uop_ratio:
+  tma_info_uop_mix_x87_uop_ratio
+       [Percentage of all uops which are x87 uops]
+
+tma_int_operations_group: [Metrics contributing to tma_int_operations category]
+  tma_int_vector_128b
+       [This metric represents 128-bit vector Integer ADD/SUB/SAD or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_int_vector_256b
+       [This metric represents 256-bit vector Integer ADD/SUB/SAD/MUL or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+
+tma_issue2P: [Metrics related by the issue $issue2P]
+  tma_fp_scalar
+       [This metric approximates arithmetic floating-point (FP) scalar uops
+        fraction the CPU has retired]
+  tma_fp_vector
+       [This metric approximates arithmetic floating-point (FP) vector uops
+        fraction the CPU has retired aggregated across all vector widths]
+  tma_fp_vector_128b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 128-bit wide vectors]
+  tma_fp_vector_256b
+       [This metric approximates arithmetic FP vector uops fraction the CPU
+        has retired for 256-bit wide vectors]
+  tma_int_vector_128b
+       [This metric represents 128-bit vector Integer ADD/SUB/SAD or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_int_vector_256b
+       [This metric represents 256-bit vector Integer ADD/SUB/SAD/MUL or VNNI
+        (Vector Neural Network Instructions) uops fraction the CPU has retired]
+  tma_port_0
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd branch)]
+  tma_port_1
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 1 (ALU)]
+  tma_port_6
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port 6 ([HSW+] Primary Branch and simple ALU)]
+  tma_ports_utilized_2
+       [This metric represents fraction of cycles CPU executed total of 2 uops
+        per cycle on all execution ports (Logical Processor cycles since ICL,
+        Physical Core cycles otherwise)]
+
+tma_issueBM: [Metrics related by the issue $issueBM]
+  tma_bottleneck_mispredictions
+       [Total pipeline cost of Branch Misprediction related bottlenecks]
+  tma_branch_mispredicts
+       [This metric represents fraction of slots the CPU has wasted due to
+        Branch Misprediction]
+  tma_info_bad_spec_branch_misprediction_cost
+       [Branch Misprediction Cost: Cycles representing fraction of TMA slots
+        wasted per non-speculative branch misprediction (retired JEClear)]
+  tma_mispredicts_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Branch Misprediction at execution stage]
+
+tma_issueBW: [Metrics related by the issue $issueBW]
+  tma_bottleneck_data_cache_memory_bandwidth
+       [Total pipeline cost of external Memory- or Cache-Bandwidth related
+        bottlenecks]
+  tma_fb_full
+       [This metric does a *rough estimation* of how often L1D Fill Buffer
+        unavailability limited additional L1D miss memory access requests to
+        proceed]
+  tma_info_system_dram_bw_use
+       [Average external Memory Bandwidth Use for reads and writes [GB / sec]]
+  tma_mem_bandwidth
+       [This metric estimates fraction of cycles where the core's performance
+        was likely hurt due to approaching bandwidth limits of external memory
+        - DRAM ([SPR-HBM] and/or HBM)]
+  tma_sq_full
+       [This metric measures fraction of cycles where the Super Queue (SQ) was
+        full taking into account all request-types and both hardware SMT
+        threads (Logical Processors)]
+
+tma_issueComp: [Metrics related by the issue $issueComp]
+  tma_bottleneck_compute_bound_est
+       [Total pipeline cost when the execution is compute-bound - an
+        estimation]
+
+tma_issueD0: [Metrics related by the issue $issueD0]
+  tma_decoder0_alone
+       [This metric represents fraction of cycles where decoder-0 was the only
+        active decoder]
+  tma_few_uops_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        instructions that that are decoder into two or more uops]
+
+tma_issueFB: [Metrics related by the issue $issueFB]
+  tma_dsb_switches
+       [This metric represents fraction of cycles the CPU was stalled due to
+        switches from DSB to MITE pipelines]
+  tma_fetch_bandwidth
+       [This metric represents fraction of slots the CPU was stalled due to
+        Frontend bandwidth issues]
+  tma_info_botlnk_l2_dsb_bandwidth
+       [Total pipeline cost of DSB (uop cache) hits - subset of the
+        Instruction_Fetch_BW Bottleneck]
+  tma_info_botlnk_l2_dsb_misses
+       [Total pipeline cost of DSB (uop cache) misses - subset of the
+        Instruction_Fetch_BW Bottleneck]
+  tma_info_frontend_dsb_coverage
+       [Fraction of Uops delivered by the DSB (aka Decoded ICache; or Uop
+        Cache)]
+  tma_info_inst_mix_iptb
+       [Instructions per taken branch]
+  tma_lcp
+       [This metric represents fraction of cycles CPU was stalled due to
+        Length Changing Prefixes (LCPs)]
+
+tma_issueFL: [Metrics related by the issue $issueFL]
+  tma_info_botlnk_l2_ic_misses
+       [Total pipeline cost of Instruction Cache misses - subset of the
+        Big_Code Bottleneck]
+
+tma_issueL1: [Metrics related by the issue $issueL1]
+  tma_l1_bound
+       [This metric estimates how often the CPU was stalled without loads
+        missing the L1 Data (L1D) cache]
+  tma_ports_utilized_1
+       [This metric represents fraction of cycles where the CPU executed total
+        of 1 uop per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+
+tma_issueLat: [Metrics related by the issue $issueLat]
+  tma_bottleneck_data_cache_memory_latency
+       [Total pipeline cost of external Memory- or Cache-Latency related
+        bottlenecks]
+  tma_l3_hit_latency
+       [This metric estimates fraction of cycles with demand load accesses
+        that hit the L3 cache under unloaded scenarios (possibly L3 latency
+        limited)]
+  tma_mem_latency
+       [This metric estimates fraction of cycles where the performance was
+        likely hurt due to latency from external memory - DRAM ([SPR-HBM]
+        and/or HBM)]
+
+tma_issueMC: [Metrics related by the issue $issueMC]
+  tma_clears_resteers
+       [This metric represents fraction of cycles the CPU was stalled due to
+        Branch Resteers as a result of Machine Clears]
+  tma_l1_bound
+       [This metric estimates how often the CPU was stalled without loads
+        missing the L1 Data (L1D) cache]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+  tma_microcode_sequencer
+       [This metric represents fraction of slots the CPU was retiring uops
+        fetched by the Microcode Sequencer (MS) unit]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+
+tma_issueMS: [Metrics related by the issue $issueMS]
+  tma_bottleneck_irregular_overhead
+       [Total pipeline cost of irregular execution (e.g]
+  tma_microcode_sequencer
+       [This metric represents fraction of slots the CPU was retiring uops
+        fetched by the Microcode Sequencer (MS) unit]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+
+tma_issueMV: [Metrics related by the issue $issueMV]
+  tma_mixing_vectors
+       [This metric estimates penalty in terms of percentage of([SKL+]
+        injected blend uops out of all Uops Issued -- the Count Domain; [ADL+]
+        cycles)]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+
+tma_issueRFO: [Metrics related by the issue $issueRFO]
+  tma_lock_latency
+       [This metric represents fraction of cycles the CPU spent handling cache
+        misses due to lock operations]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+
+tma_issueSL: [Metrics related by the issue $issueSL]
+  tma_fb_full
+       [This metric does a *rough estimation* of how often L1D Fill Buffer
+        unavailability limited additional L1D miss memory access requests to
+        proceed]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+
+tma_issueSO: [Metrics related by the issue $issueSO]
+  tma_ms_switches
+       [This metric estimates the fraction of cycles when the CPU was stalled
+        due to switches of uop delivery to the Microcode Sequencer (MS)]
+  tma_serializing_operation
+       [This metric represents fraction of cycles the CPU issue-pipeline was
+        stalled due to serializing operations]
+
+tma_issueSmSt: [Metrics related by the issue $issueSmSt]
+  tma_fb_full
+       [This metric does a *rough estimation* of how often L1D Fill Buffer
+        unavailability limited additional L1D miss memory access requests to
+        proceed]
+  tma_streaming_stores
+       [This metric estimates how often CPU was stalled due to Streaming store
+        memory accesses; Streaming store optimize out a read request required
+        by RFO stores]
+
+tma_issueSpSt: [Metrics related by the issue $issueSpSt]
+  tma_split_stores
+       [This metric represents rate of split store accesses]
+
+tma_issueSyncxn: [Metrics related by the issue $issueSyncxn]
+  tma_bottleneck_memory_synchronization
+       [Total pipeline cost of Memory Synchronization related bottlenecks
+        (data transfers and coherency updates across processors)]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_data_sharing
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to data-sharing accesses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+  tma_machine_clears
+       [This metric represents fraction of slots the CPU has wasted due to
+        Machine Clears]
+
+tma_issueTLB: [Metrics related by the issue $issueTLB]
+  tma_bottleneck_memory_data_tlbs
+       [Total pipeline cost of Memory Address Translation related bottlenecks
+        (data-side TLBs)]
+  tma_dtlb_load
+       [This metric roughly estimates the fraction of cycles where the Data
+        TLB (DTLB) was missed by load accesses]
+  tma_dtlb_store
+       [This metric roughly estimates the fraction of cycles spent handling
+        first-level data TLB store misses]
+
+tma_itlb_misses_group: [Metrics contributing to tma_itlb_misses category]
+  tma_code_stlb_hit
+       [This metric roughly estimates the fraction of cycles where the (first
+        level) ITLB was missed by instructions fetches,that later on hit in
+        second-level TLB (STLB)]
+  tma_code_stlb_miss
+       [This metric estimates the fraction of cycles where the Second-level
+        TLB (STLB) was missed by instruction fetches,performing a hardware
+        page walk]
+
+tma_l1_bound_group: [Metrics contributing to tma_l1_bound category]
+  tma_dtlb_load
+       [This metric roughly estimates the fraction of cycles where the Data
+        TLB (DTLB) was missed by load accesses]
+  tma_fb_full
+       [This metric does a *rough estimation* of how often L1D Fill Buffer
+        unavailability limited additional L1D miss memory access requests to
+        proceed]
+  tma_l1_latency_dependency
+       [This metric ([SKL+] roughly; [LNL]) estimates fraction of cycles with
+        demand load accesses that hit the L1D cache]
+  tma_lock_latency
+       [This metric represents fraction of cycles the CPU spent handling cache
+        misses due to lock operations]
+  tma_split_loads
+       [This metric estimates fraction of cycles handling memory load split
+        accesses - load that cross 64-byte cache line boundary]
+  tma_store_fwd_blk
+       [This metric roughly estimates fraction of cycles when the memory
+        subsystem had loads blocked since they could not forward data from
+        earlier (in program order) overlapping stores]
+
+tma_l2_bound_group: [Metrics contributing to tma_l2_bound category]
+  tma_l2_hit_latency
+       [This metric represents fraction of cycles with demand load accesses
+        that hit the L2 cache under unloaded scenarios (possibly L2 latency
+        limited)]
+
+tma_l3_bound_group: [Metrics contributing to tma_l3_bound category]
+  tma_contested_accesses
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to contested accesses]
+  tma_data_sharing
+       [This metric estimates fraction of cycles while the memory subsystem
+        was handling synchronizations due to data-sharing accesses]
+  tma_l3_hit_latency
+       [This metric estimates fraction of cycles with demand load accesses
+        that hit the L3 cache under unloaded scenarios (possibly L3 latency
+        limited)]
+  tma_sq_full
+       [This metric measures fraction of cycles where the Super Queue (SQ) was
+        full taking into account all request-types and both hardware SMT
+        threads (Logical Processors)]
+
+tma_light_operations_group: [Metrics contributing to tma_light_operations category]
+  tma_fp_arith
+       [This metric represents overall arithmetic floating-point (FP)
+        operations fraction the CPU has executed (retired)]
+  tma_fused_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        fused instructions -- where one uop can represent multiple contiguous
+        instructions]
+  tma_int_operations
+       [This metric represents overall Integer (Int) select operations
+        fraction the CPU has executed (retired)]
+  tma_memory_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        memory operations -- uops for memory load or store accesses]
+  tma_non_fused_branches
+       [This metric represents fraction of slots where the CPU was retiring
+        branch instructions that were not fused]
+  tma_other_light_ops
+       [This metric represents the remaining light uops fraction the CPU has
+        executed - remaining means not covered by other sibling nodes]
+
+tma_load_stlb_miss_group: [Metrics contributing to tma_load_stlb_miss category]
+  tma_load_stlb_miss_1g
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 1 GB pages for data load accesses]
+  tma_load_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for data load
+        accesses]
+  tma_load_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for data load accesses]
+
+tma_machine_clears_group: [Metrics contributing to tma_machine_clears category]
+  tma_fast_nuke
+       [Counts the number of issue slots that were not consumed by the backend
+        due to a machine clear that does not require the use of microcode,
+        classified as a fast nuke,due to memory ordering,memory disambiguation
+        and memory renaming]
+  tma_nuke
+       [Counts the number of issue slots that were not consumed by the backend
+        due to a machine clear that requires the use of microcode (slow nuke)]
+  tma_other_nukes
+       [This metric represents fraction of slots the CPU has wasted due to
+        Nukes (Machine Clears) not related to memory ordering]
+
+tma_memory_bound_group: [Metrics contributing to tma_memory_bound category]
+  tma_dram_bound
+       [This metric estimates how often the CPU was stalled on accesses to
+        external memory (DRAM) by loads]
+  tma_l1_bound
+       [This metric estimates how often the CPU was stalled without loads
+        missing the L1 Data (L1D) cache]
+  tma_l2_bound
+       [This metric estimates how often the CPU was stalled due to L2 cache
+        accesses by loads]
+  tma_l3_bound
+       [This metric estimates how often the CPU was stalled due to loads
+        accesses to L3 cache or contended with a sibling Core]
+  tma_store_bound
+       [This metric estimates how often CPU was stalled due to RFO store
+        memory accesses; RFO store issue a read-for-ownership request before
+        the write]
+
+tma_microcode_sequencer_group: [Metrics contributing to tma_microcode_sequencer category]
+  tma_assists
+       [This metric estimates fraction of slots the CPU retired uops delivered
+        by the Microcode_Sequencer as a result of Assists]
+  tma_cisc
+       [This metric estimates fraction of cycles the CPU retired uops
+        originated from CISC (complex instruction set computer) instruction]
+
+tma_mite_group: [Metrics contributing to tma_mite category]
+  tma_decoder0_alone
+       [This metric represents fraction of cycles where decoder-0 was the only
+        active decoder]
+
+tma_other_light_ops_group: [Metrics contributing to tma_other_light_ops category]
+  tma_nop_instructions
+       [This metric represents fraction of slots where the CPU was retiring
+        NOP (no op) instructions]
+  tma_shuffles_256b
+       [This metric represents fraction of slots where the CPU was retiring
+        Shuffle operations of 256-bit vector size (FP or Integer)]
+
+tma_ports_utilization_group: [Metrics contributing to tma_ports_utilization category]
+  tma_ports_utilized_0
+       [This metric represents fraction of cycles CPU executed no uops on any
+        execution port (Logical Processor cycles since ICL,Physical Core
+        cycles otherwise)]
+  tma_ports_utilized_1
+       [This metric represents fraction of cycles where the CPU executed total
+        of 1 uop per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+  tma_ports_utilized_2
+       [This metric represents fraction of cycles CPU executed total of 2 uops
+        per cycle on all execution ports (Logical Processor cycles since ICL,
+        Physical Core cycles otherwise)]
+  tma_ports_utilized_3m
+       [This metric represents fraction of cycles CPU executed total of 3 or
+        more uops per cycle on all execution ports (Logical Processor cycles
+        since ICL,Physical Core cycles otherwise)]
+
+tma_ports_utilized_0_group: [Metrics contributing to tma_ports_utilized_0 category]
+  tma_mixing_vectors
+       [This metric estimates penalty in terms of percentage of([SKL+]
+        injected blend uops out of all Uops Issued -- the Count Domain; [ADL+]
+        cycles)]
+
+tma_ports_utilized_3m_group: [Metrics contributing to tma_ports_utilized_3m category]
+  tma_alu_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution ports for ALU operations]
+  tma_load_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port for Load operations]
+  tma_store_op_utilization
+       [This metric represents Core fraction of cycles CPU dispatched uops on
+        execution port for Store operations]
+
+tma_resource_bound_group: [Metrics contributing to tma_resource_bound category]
+  tma_mem_scheduler
+       [Counts the number of issue slots that were not consumed by the backend
+        due to memory reservation stalls in which a scheduler is not able to
+        accept uops]
+  tma_non_mem_scheduler
+       [Counts the number of issue slots that were not consumed by the backend
+        due to IEC or FPC RAT stalls,which can be due to FIQ or IEC
+        reservation stalls in which the integer,floating point or SIMD
+        scheduler is not able to accept uops]
+  tma_register
+       [Counts the number of issue slots that were not consumed by the backend
+        due to the physical register file unable to accept an entry (marble
+        stalls)]
+  tma_reorder_buffer
+       [Counts the number of issue slots that were not consumed by the backend
+        due to the reorder buffer being full (ROB stalls)]
+  tma_serialization
+       [Counts the number of issue slots that were not consumed by the backend
+        due to scoreboards from the instruction queue (IQ),jump execution unit
+        (JEU),or microcode sequencer (MS)]
+
+tma_retiring_group: [Metrics contributing to tma_retiring category]
+  tma_heavy_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        heavy-weight operations -- instructions that require two or more uops
+        or micro-coded sequences]
+  tma_light_operations
+       [This metric represents fraction of slots where the CPU was retiring
+        light-weight operations -- instructions that require no more than one
+        uop (micro-operation)]
+
+tma_serializing_operation_group: [Metrics contributing to tma_serializing_operation category]
+  tma_c01_wait
+       [This metric represents fraction of cycles the CPU was stalled due
+        staying in C0.1 power-performance optimized state (Faster wakeup time;
+        Smaller power savings)]
+  tma_c02_wait
+       [This metric represents fraction of cycles the CPU was stalled due
+        staying in C0.2 power-performance optimized state (Slower wakeup time;
+        Larger power savings)]
+  tma_memory_fence
+       [This metric represents fraction of cycles the CPU was stalled due to
+        LFENCE Instructions]
+  tma_slow_pause
+       [This metric represents fraction of cycles the CPU was stalled due to
+        PAUSE Instructions]
+
+tma_store_bound_group: [Metrics contributing to tma_store_bound category]
+  tma_dtlb_store
+       [This metric roughly estimates the fraction of cycles spent handling
+        first-level data TLB store misses]
+  tma_false_sharing
+       [This metric roughly estimates how often CPU was handling
+        synchronizations due to False Sharing]
+  tma_split_stores
+       [This metric represents rate of split store accesses]
+  tma_store_latency
+       [This metric estimates fraction of cycles the CPU spent handling L1D
+        store misses]
+  tma_streaming_stores
+       [This metric estimates how often CPU was stalled due to Streaming store
+        memory accesses; Streaming store optimize out a read request required
+        by RFO stores]
+
+tma_store_stlb_miss_group: [Metrics contributing to tma_store_stlb_miss category]
+  tma_store_stlb_miss_1g
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 1 GB pages for data store accesses]
+  tma_store_stlb_miss_2m
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 2 or 4 MB pages for data store
+        accesses]
+  tma_store_stlb_miss_4k
+       [This metric estimates the fraction of cycles to walk the memory paging
+        structures to cache translation of 4 KB pages for data store accesses]
+
+transaction: [Breakdown of transactional memory statistics]
+  tsx_aborted_cycles
+       [Percentage of cycles in aborted transactions]
+  tsx_cycles_per_elision
+       [Number of cycles within a transaction divided by the number of
+        elisions]
+  tsx_cycles_per_transaction
+       [Number of cycles within a transaction divided by the number of
+        transactions]
+  tsx_transactional_cycles
+       [Percentage of cycles within a transaction region]

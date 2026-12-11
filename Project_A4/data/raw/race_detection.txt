@@ -1,0 +1,13 @@
+$ make tsan
+make: Warning: File 'Makefile' has modification time 17380 s in the future
+mkdir -p bin
+g++ -std=c++20 -pthread -Wall -Wextra -O1 -g -fsanitize=thread -fno-omit-frame-pointer src/main.cpp -o bin/a4_tsan
+make: warning:  Clock skew detected.  Your build may be incomplete.
+Exit code: 0
+$ taskset -c 0,2,4,6,8,10,12,14 /home/cthom/Project_A4_VSCode_Starter/bin/a4_tsan stress global 8 3000 77
+global,8,77,3000,PASS
+Exit code: 0
+$ taskset -c 0,2,4,6,8,10,12,14 /home/cthom/Project_A4_VSCode_Starter/bin/a4_tsan stress striped 8 3000 77
+striped,8,77,3000,PASS
+Exit code: 0
+RESULT: Race detector completed successfully for both strategies in tested stress workload.
