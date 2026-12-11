@@ -1,0 +1,5 @@
+I/O correctness: PASS (first 1 MiB buffered vs direct identical)
+Memory correctness, normal pages: small,16,2,8192,0.000580328,70.84082,0,4096,0,2,0,18224,2436
+Memory correctness, huge-page request: huge,16,2,8192,0.000383243,46.78259,16384,8,0,2,0,18336,2436
+Interaction correctness, buffered/normal pages: small,buffered,16,1,0.009203474,0.000067977,0.009271451,0,16777216,519727
+Interaction correctness, direct/huge-page request: huge,direct,16,1,0.007343208,0.000056387,0.007399595,16384,16777216,519727
