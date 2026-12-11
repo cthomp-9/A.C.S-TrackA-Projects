@@ -1,0 +1,5 @@
+rep 1/1 n=10000
+rep 1/1 n=50000
+rep 1/1 n=100000
+rep 1 dynamic load sweep
+PASS: all benchmark correctness checks; CSVs in data/quick

@@ -1,0 +1,2 @@
+Compiler: g++
+Flags: -O3 -DNDEBUG -std=c++17 -Wall -Wextra -march=native

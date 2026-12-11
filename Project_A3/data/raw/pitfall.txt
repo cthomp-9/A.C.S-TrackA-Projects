@@ -1,0 +1,3 @@
+ERROR: rollback lost existing member
+
+Expected failure reproduced. Correct implementation passed the same test.

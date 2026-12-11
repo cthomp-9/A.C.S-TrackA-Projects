@@ -1,0 +1,13 @@
+rep 1/3 n=1000000
+rep 1/3 n=5000000
+rep 1/3 n=10000000
+rep 1 dynamic load sweep
+rep 2/3 n=1000000
+rep 2/3 n=5000000
+rep 2/3 n=10000000
+rep 2 dynamic load sweep
+rep 3/3 n=1000000
+rep 3/3 n=5000000
+rep 3/3 n=10000000
+rep 3 dynamic load sweep
+PASS: all benchmark correctness checks; CSVs in data/raw
