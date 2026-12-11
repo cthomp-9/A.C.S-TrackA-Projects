@@ -1,0 +1,7 @@
+CPU IDs: [0, 2, 4, 6, 8, 10, 12, 14]
+Thread counts: [1, 2, 4, 8]
+Repetitions: 5
+OMP_PLACES={0},{2},{4},{6},{8},{10},{12},{14}
+OMP_PROC_BIND=close
+Seed=42; configuration shuffle seed=2026
+Topology from lscpu may be virtualized; inspect system_info.txt.

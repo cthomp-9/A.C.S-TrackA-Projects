@@ -1,0 +1,1 @@
+g++ -O3 -std=c++17 -Wall -Wextra -mavx2 -mfma -fopenmp -fno-tree-vectorize -fno-tree-slp-vectorize -ffp-contract=off src/benchmark.cpp -o build/benchmark

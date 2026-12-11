@@ -1,0 +1,9 @@
+m,k,n,pattern,threads,lower_density,upper_density,estimated_density,status
+512,512,512,band,1,0.75,1.0,0.9035293564268467,interpolated
+512,512,512,band,8,0.75,1.0,0.9244998938704276,interpolated
+512,512,512,random,1,0.75,1.0,0.8898847474992477,interpolated
+512,512,512,random,8,0.75,1.0,0.9314249123443202,interpolated
+512,1024,128,band,1,0.75,1.0,0.8753460637170116,interpolated
+512,1024,128,band,8,0.75,1.0,0.9551824555059654,interpolated
+512,1024,128,random,1,0.75,1.0,0.8531738120389125,interpolated
+512,1024,128,random,8,0.75,1.0,0.881838497285482,interpolated

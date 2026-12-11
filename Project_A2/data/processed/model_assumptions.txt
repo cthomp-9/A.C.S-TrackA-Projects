@@ -1,0 +1,4 @@
+Frequency assumption: 2.5 GHz; assumed per-worker throughput 32 FP32 FLOP/cycle.
+Cache markers: L1D 48 KiB, L2 1280 KiB, L3 20 MiB.
+Traffic model counts A representation + full B + one C write, not actual DRAM traffic; sparse kernels may not touch all B rows, and cache-resident points may exceed DRAM line.
+Bandwidth = median logical STREAM-like triad rate; write allocate not counted.
